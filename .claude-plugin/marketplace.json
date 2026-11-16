@@ -40,6 +40,12 @@
       "description": "Legal Aid Agency Java software development Copilot instructions",
       "version": "1.0.0",
       "source": "./toolkits/legal-aid-agency/software-development/java"
+    },
+    {
+      "name": "architecture-mojrepos",
+      "description": "Skill to find, research and inventory MOJ and HMPPS GitHub repositories from a local knowledge hub, with a 14-day listing refresh",
+      "version": "1.0.0",
+      "source": "./toolkits/architecture/mojrepos"
     }
   ]
 }
