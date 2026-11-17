@@ -40,6 +40,12 @@
       "description": "Legal Aid Agency Java software development Copilot instructions",
       "version": "1.0.0",
       "source": "./toolkits/legal-aid-agency/software-development/java"
+    },
+    {
+      "name": "architecture-confluence-scanner",
+      "description": "Architecture Confluence Scanner Copilot instructions",
+      "version": "1.0.0",
+      "source": "./toolkits/architecture/confluence-scanner"
     }
   ]
 }
