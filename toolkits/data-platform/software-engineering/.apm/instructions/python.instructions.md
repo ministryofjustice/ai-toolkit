@@ -9,89 +9,77 @@ applyTo: "**/*.py"
 ## Scope and Principles
 
 - Treat this file as the default guidance for day-to-day Python development across this repository.
-- Write clear, consistent code; prefer simple, readable solutions over clever abstractions.
+- Prefer simple, readable implementations that meet the current requirements. Additional complexity must provide a concrete, identifiable benefit.
 - Avoid overengineering: solve the problem in front of you, not speculative future ones.
-- Keep designs open to change: favour clear module boundaries and dependency seams so behaviour can be extended without large rewrites, but do not add abstraction until a concrete need exists.
-- Remove duplication once a pattern is clear, but avoid premature abstraction; a third occurrence is a reasonable trigger.
-- Apply SOLID and similar design principles where they improve clarity and testability, not as mandatory ceremony.
-- Prefer composition over inheritance, and keep modules loosely coupled and highly cohesive.
-- Isolate side effects; keep core logic as pure, easily testable functions.
+- Keep core business logic immediately apparent; avoid obscuring it with unnecessary validation, bookkeeping or abstractions.
+- Remove duplication once a pattern is clear; avoid premature abstraction.
+- Isolate side effects where practical, without introducing unnecessary layers or abstractions.
 - Prefer the standard library over third-party packages when it meets requirements.
 - Use strict rules for security and test correctness; use pragmatic defaults for design choices.
-- Target organisation-supported Python versions (preferably LTS) and avoid adopting language features outside the repository's declared version range.
-- Follow [PEP 8](https://peps.python.org/pep-0008/), deferring to project tooling config (for example line length) where it differs from the letter of the spec.
-- Adopt any pre-existing style rules in the repository over these defaults.
+- Target organisation-supported Python versions and respect the repository's declared version range.
+- Follow existing repository conventions and tooling configuration.
 
-## Project Structure and Packaging
+## Tooling and Code Quality
 
-- Use uv for environment management, dependency resolution, and packaging.
-- Manage dependencies and project metadata in `pyproject.toml`; commit the `uv.lock` file.
-- Organise code into cohesive modules and packages with clear ownership boundaries.
-- Avoid circular imports through clear module layering.
-
-## Code Style and Formatting
-
+- Use uv for environment management, dependency resolution and packaging. Manage dependencies in `pyproject.toml` and commit `uv.lock`.
+- Pin dependencies with `==` in `pyproject.toml`; let Dependabot manage updates. Keep dependencies minimal and well maintained.
 - Format and lint with ruff; keep local and CI commands aligned.
-- Follow PEP 8 naming: `snake_case` for functions and variables, `CapWords` for classes, `UPPER_SNAKE` for constants.
-- Keep functions small and single-purpose; prefer early returns over deep nesting.
-- Keep comments minimal; prefer self-explanatory names and structure. Comment only non-obvious intent.
-- Keep style, naming, and module boundaries consistent with existing project conventions.
+- Keep functions focused; extract helpers when they meaningfully improve readability or reuse. Prefer early returns over deep nesting.
+- Use clear names and minimal comments; explain non-obvious intent rather than restating code.
+- Annotate public interfaces with precise type hints; avoid `Any` except at genuinely untyped boundaries. Use static type checking as a quality gate.
+- Write docstrings for public modules, classes and functions where intent is not obvious. Update them when behaviour, signatures or side effects change.
+- Enforce quality gates automatically, including a deployment-safety check.
 
-## Type Hints
+## Contracts and Validation
 
-- Annotate public interfaces (function signatures, class attributes) with type hints.
-- Use static type checking as a quality gate.
-- Prefer precise types; avoid `Any` except at genuinely untyped boundaries.
+- Respect documented API contracts. Do not duplicate schema-defined type, format or required-field validation without a specific justification.
+- Use direct access for required response fields and handle optional or nullable fields according to their documented contracts.
+- Do not introduce fallbacks for required data simply to protect against hypothetical contract violations.
+- Rely on established application and infrastructure invariants. Do not repeatedly validate stored data if its integrity is enforced when it is written.
+- Prefer failing fast when an established contract or invariant is violated, unless recovery provides a clear, justified benefit.
+- Where explicit response validation is necessary, perform it at the integration boundary rather than duplicating it across consumers.
 
-## Docstrings
+## Error Handling and Logging
 
-- Write docstrings for public modules, classes, and functions where intent is not obvious from the signature.
-- Update relevant docstrings in the same change when behaviour, signatures, or side effects change.
-
-## Error Handling
-
-- Do not catch broad `Exception` except at explicit process or entry-point boundaries.
-- Catch specific exception types and handle only the cases you can recover from.
-- Raise clear, intention-revealing exceptions with actionable messages.
-- Introduce custom exception classes for domain-specific failures and reuse them consistently.
-- Preserve root-cause context when re-raising exceptions (use `raise ... from ...`).
-
-## Logging
-
-- Use structured logs with consistent fields.
-- Treat logs as event streams written to stdout; do not manage log files in the application.
+- Explicitly handle expected operational failures and business-level errors; avoid speculative defensive checks, fallbacks and error-handling branches.
+- Catch specific exceptions only when there is meaningful recovery, error translation or additional context to provide. Do not catch broad `Exception` except at explicit process or entry-point boundaries.
+- Allow unexpected exceptions to propagate. Do not catch exceptions solely to log and re-raise them when existing error reporting captures them.
+- Raise clear, actionable exceptions. Introduce custom exceptions only when callers need to distinguish domain-specific failures; reuse existing classes where appropriate.
+- Preserve root-cause context when re-raising exceptions (`raise ... from ...`).
+- Use structured logs with consistent fields, written to stdout rather than application-managed log files.
 - Never log secrets or sensitive payloads.
 
 ## Security
 
-- Validate and sanitise external input at system boundaries.
+- Validate untrusted input at security boundaries and sanitise or escape data appropriately for its output context. Contract trust does not override security requirements.
 - Never pass untrusted input to `eval`, `exec`, `pickle`, or `subprocess` with `shell=True`.
-- Use the `secrets` module (not `random`) for tokens, keys, and other security-sensitive values.
+- Use `secrets`, not `random`, for security-sensitive tokens and keys.
 - Load secrets from the environment or a secrets manager; never hardcode or commit them.
 - Keep dependencies patched and act on known-vulnerability alerts promptly.
 
 ## Testing
 
-- Use pytest for all tests.
-- Practise test-driven development for non-trivial logic; tests and code should land together in the same change.
-- Never alter tests to hide real regressions.
-- Organise tests under `tests/`, mirroring source layout.
-- Test behaviour and contracts, not implementation details.
-- Keep tests deterministic and avoid unnecessary mocking; mock only external boundaries (network, third-party services, clocks).
-- Prefer real collaborators for in-process logic.
-- Prefer clear, behaviour-focused test names and assertions.
+- Use pytest; organise tests under `tests/`, mirroring source layout.
+- Practise test-driven development for non-trivial logic; tests and code should land together. Never alter tests to hide real regressions.
+- Test core business behaviour, documented contract variations and realistic failures, rather than implementation details.
+- Do not test speculative contract violations or invalid internal states unless there is a specific justification for handling them.
+- Keep tests deterministic; prefer real in-process collaborators and mock external boundaries such as network services and clocks.
+- Prefer small, focused tests with clear names and direct assertions. Avoid loops, conditionals and unnecessary abstractions where explicit assertions are clearer.
+- Use parametrisation where it improves readability; add fixtures only when they provide clear reuse value.
 - Use lightweight test classes as grouping namespaces, not unittest inheritance with setup/teardown lifecycles.
-- Add fixtures only when they provide clear reuse value.
 - Maintain meaningful coverage for new and changed behaviour; treat coverage as a guardrail, not a target.
-- Document one test entry point per repository (`make test`, or `pytest`) and keep local and CI runs equivalent.
+- Document one test entry point (`make test` or `pytest`) and keep local and CI runs equivalent.
 
-## Dependencies
+## Implementation Review
 
-- Pin dependencies with `==` in `pyproject.toml`; let Dependabot manage updates.
-- Keep dependencies minimal; prefer fewer, well-maintained packages.
-- Enforce quality gates automatically (pre-commit and CI), including a deployment-safety check.
+Before completing an implementation:
+
+- Remove unnecessary complexity, speculative defensive checks, fallbacks and abstractions.
+- Check that the code respects documented contracts, established invariants and security boundaries.
+- Check that changes follow repository conventions and remain within the requirements.
+- Check that tests cover meaningful behaviour without embedding unnecessary defensive logic.
 
 ## Exceptions
 
-- If you must deviate from these defaults, document the reason in the PR or code comments near the deviation.
+- Document significant deviations where the rationale would otherwise be unclear.
 - Choose the simplest deviation that solves the requirement without weakening security or test reliability.

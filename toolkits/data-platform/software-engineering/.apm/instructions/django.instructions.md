@@ -8,137 +8,100 @@ applyTo: "**/*.py,**/templates/**/*.html"
 
 ## Scope and Principles
 
-- Treat this file as the default guidance for day-to-day Django development across this repository.
-- These instructions build on the general Python guidance; apply both, and prefer the more specific rule where they overlap.
-- Default to Django LTS releases for production projects; if using non-LTS, document the reason and planned upgrade path.
+- Apply the general Python guidance alongside these Django-specific instructions; prefer the more specific guidance where they overlap.
 - Prefer Django built-ins over third-party packages when they meet requirements.
+- Follow existing project conventions and documented Django best practices.
+- Use the `django-scaffolding` skill when establishing or restructuring a Django project.
 
 ## Project Structure and Routing
 
-- Organise code by app/module with clear ownership boundaries.
+- Organise code by app with clear ownership boundaries.
 - Keep app URL patterns in app-level `urls.py` files and include them from the project URLconf.
-- Use URL names and namespaces consistently.
-- Use `reverse()` and `reverse_lazy()` for URL references; do not hardcode URL paths.
-
-## Settings and Configuration
-
-- Use split, environment-specific settings layered over a shared base (for example `common`, `local`, `test`, `production`).
-- Keep production settings minimal and security-focused; keep environment differences explicit.
-- Load secrets from environment variables; never commit them.
-- Keep environments at parity; treat backing services (database, cache, queues) as attached resources configured per environment.
-- Keep processes stateless and disposable: no local session/file state, fast startup, graceful shutdown.
+- Use named, namespaced URLs and `reverse()` or `reverse_lazy()` rather than hardcoded paths.
 
 ## Models and Database
 
-- Use a custom user model from the start of a new project.
 - Keep model `__str__` methods simple and human-readable.
-- Add custom managers/querysets only when encapsulating repeated business logic.
-- Enforce data invariants (valid ordering, required relationships, uniqueness, valid status transitions) at the model layer.
-- Be deliberate about query counts; avoid N+1 queries in list and detail views.
-- Cache expensive or repeated queries/computations deliberately, with a clear invalidation strategy.
-- Prefer the ORM; if raw SQL is unavoidable, use parameterised queries and never interpolate user input into query strings.
-- Wrap multi-step writes in a transaction, and use row locking (for example `select_for_update`) where concurrent updates could race.
+- Add custom managers/querysets where they encapsulate repeated business logic or provide a natural, reusable query interface.
+- Enforce data invariants when data is created or modified. Prefer database constraints where possible; do not assume field definitions alone enforce all application-level constraints.
+- Rely on established model invariants in consumers rather than repeatedly validating stored data.
+- Avoid N+1 queries; use caching deliberately where justified, with a clear invalidation strategy.
+- Prefer the ORM; use parameterised queries if raw SQL is unavoidable.
+- Use transactions where multiple database operations must succeed or fail together, and row locking where there is an identifiable concurrency risk.
+- Keep transactions short and avoid holding database locks across external calls unless specifically justified.
 
-## Views, Permissions, and Context
+## Views, Authentication and Permissions
 
-- Prefer class-based generic views for common CRUD patterns.
-- Use function-based views only when they are clearly simpler or better suited to custom flow.
-- Keep permission checks explicit and close to entry points.
-- Return appropriate HTTP responses for expected failure modes (for example 400, 403, 404).
-- Keep context processors pure: no side effects and no expensive per-request queries.
-- Offload slow or blocking work (email, reports, external calls, heavy processing) to a background task queue instead of the request/response cycle.
-
-## Authentication and Access Defaults
-
-- Default to requiring authenticated users for the vast majority of views.
-- Apply auth-by-default centrally where possible (for example a login-required middleware or equivalent request gate) and maintain an explicit allowlist for public endpoints.
-- For class-based views, use `LoginRequiredMixin` unless the endpoint is intentionally public.
-- For function-based views, use `@login_required` unless the endpoint is intentionally public.
-- Document public-view exceptions clearly (for example marketing/product pages, health checks, and auth entry points).
+- Prefer class-based generic views for common CRUD patterns; use function-based views where simpler or better suited to the flow.
+- Require authentication by default, preferably enforced centrally with explicit public exceptions.
+- Use `LoginRequiredMixin` or `@login_required` where authentication is not enforced centrally. Document intentional public endpoints.
+- Keep permission checks explicit and close to entry points; return appropriate HTTP responses for expected failures.
+- Keep context processors free of side effects and expensive per-request queries.
+- Offload work to a background task queue where latency or reliability requirements justify asynchronous processing.
 
 ## Forms and Validation
 
 - Use `ModelForm` for model-backed forms unless a plain `Form` is a better fit.
-- Keep validation deterministic and centralised.
-- Use field-level validation for single-field rules and form/model-level validation for cross-field rules.
+- Keep validation deterministic and centralised: use field-level validation for single-field rules and form/model-level validation for cross-field rules.
+- Validate user input at the appropriate entry point and rely on established validation guarantees downstream rather than duplicating checks across layers.
 
 ## Admin
 
-- Register models with `ModelAdmin` classes and keep admin pages usable for the data they manage.
-- Treat the admin as a high-value target: restrict access tightly and harden it in production rather than relying on defaults.
+- Register models with usable `ModelAdmin` classes where administration is needed.
+- Restrict admin access tightly and harden it in production.
 
-## API Guidance (When Applicable)
+## API Design and Integration
 
-- Keep request/response contracts explicit; serialize data without leaking internal model details.
-- Implement pagination/filtering for collection endpoints.
-- Document APIs with OpenAPI, kept in sync with behaviour in the same change.
-- Cover authentication, error shapes, pagination, and versioning in API docs.
+- Keep request/response contracts explicit; serialise data without leaking internal model details.
+- Implement pagination and filtering where data volume and consumer requirements justify them.
+- Maintain OpenAPI documentation alongside API changes, covering authentication, error shapes, pagination and versioning where applicable.
+- Follow documented API contracts and existing API client conventions; keep integration details in clients and business logic in consumers.
+- Handle expected transport and HTTP failures consistently across the client.
+- Translate domain exceptions into appropriate HTTP/API responses without leaking implementation details.
 
-## HTMX Guidance (Optional)
+## Templates and HTMX
 
-- Use HTMX when it meaningfully simplifies interactions without introducing a full client-side SPA.
-- Prefer server-rendered HTML partials for HTMX responses and keep fragment templates small and reusable.
-- Keep business logic in views/services, not in HTMX attributes.
-- Preserve progressive enhancement where practical: core flows should still work with standard full-page requests.
-- Test HTMX endpoints for both fragment and fallback behaviour when both are supported.
+- Use template inheritance and keep reusable includes small, focused, consistently named and in predictable locations.
+- Pass explicit context to includes using `{% include ... with ... only %}`.
+- Keep business logic in views or services, not in templates or HTMX attributes.
+- Use HTMX where it simplifies interactions; prefer server-rendered fragments over introducing a full SPA.
+- Preserve progressive enhancement where practical; test fragment and full-page fallback behaviour when both are supported.
 
-## Templates
+## Testing and Tooling
 
-- Use template inheritance (`extends`/`block`) for page structure, and `{% include %}` for repeated or shared components.
-- Keep partials small and focused; name them clearly (for example a leading-underscore convention) and keep them in a predictable location.
-- Pass explicit context to includes with `{% include ... with ... only %}` rather than relying on the full parent context.
-- Keep logic out of templates; compute values in views or services and pass them in.
+- Follow the general Python testing guidance and use pytest-django built-in fixtures where appropriate.
+- Use the database only when needed; focus tests on business logic, permissions, context behaviour and integration boundaries.
+- Do not test framework internals or mock Django internals or the ORM in ways that hide integration regressions.
+- Keep unit-style and integration-style tests together when it improves discoverability.
+- Run `make lint` (ruff) before committing; keep canonical lint, format and test commands aligned with CI.
 
-## Testing Strategy
+## Frontend and Static Assets
 
-- Follow the general Python testing guidance; the points below are Django-specific.
-- Use pytest-django and prefer its built-in fixtures over custom wrappers.
-- Use the database only when a test needs it; keep non-DB tests pure and fast.
-- Focus on business logic, permissions, context behaviour, and integration boundaries.
-- Test project behaviour and contracts, not Django/framework internals.
-- Do not mock Django internals or the ORM in ways that hide integration regressions.
-- Keep unit-style and integration-style tests in the same module when it improves local discoverability.
-
-## Code Quality and Dependencies
-
-- Follow the general Python guidance for style, linting, type hints, docstrings, dependency pinning, and packaging (uv).
-- Run `make lint` (ruff) before committing. Provide canonical lint/format/test commands via a `Makefile` or the readme, and keep CI aligned with them.
-- When behaviour, signatures, settings, or side effects change, update relevant docstrings in the same change.
-- Follow current documented Django best practices unless there is a clear, local reason not to.
-
-## Frontend and Static Assets (When the App Has a Frontend)
-
-- Build UIs with GovUK Frontend [components](https://design-system.service.gov.uk/components/), [MOJ Components](https://design-patterns.service.justice.gov.uk/components/) and [X gov prototype components](https://govuk-prototype-components.x-govuk.org/).
+- For frontend applications, use [GOV.UK Frontend](https://design-system.service.gov.uk/components/), [MoJ components](https://design-patterns.service.justice.gov.uk/components/) and [X-GOV.UK prototype components](https://govuk-prototype-components.x-govuk.org/).
 - Build CSS from SCSS via a canonical command and commit compiled assets to the project's static path.
 
 ## Security Defaults
 
-- Keep CSRF protection enabled for all state-changing requests.
-- In production: secure cookies (Secure, HttpOnly, appropriate SameSite), HSTS, and restricted allowed hosts.
-- Keep `DEBUG=False` outside local development.
-- Keep health check endpoints lightweight and public only when infrastructure requires it.
+- Keep CSRF protection enabled for state-changing requests using cookie/session authentication.
+- In production, use secure cookies (Secure, HttpOnly, appropriate SameSite), HSTS and restricted allowed hosts. Keep `DEBUG=False` outside local development.
+- Load secrets from the environment; never commit them.
+- Keep health endpoints lightweight and public only when infrastructure requires it.
 
 ## Observability Defaults
 
-- Follow the general Python logging guidance; the points below are Django/service-specific.
+- Follow the general Python logging guidance.
 - Include a request/correlation ID in logs and return it in responses where practical.
-- Expose separate liveness and readiness checks (readiness should verify critical dependencies).
-- Use Sentry for error capture; rely on its automatic unhandled-exception capture and avoid manual double-capture.
+- Expose separate liveness and readiness checks; readiness should verify critical dependencies.
+- Keep health check endpoints lightweight and public only when infrastructure requires it.
+- Use Sentry for error capture; rely on automatic unhandled-exception capture and avoid manual double-capture.
 - For handled exceptions, either log with context or send to Sentry, not both.
 
-## Error Handling Defaults
+## Error Reporting
 
-- Follow the general Python error-handling guidance, including the use of custom exception classes for domain failures.
-- Translate domain exceptions into appropriate HTTP/API responses without leaking internal implementation details.
-
-## Schema Change Workflow (When Applicable)
-
-- Applies to projects running migrations against shared or production data.
-- Use expand/contract: ship additive changes first, then remove old schema in a later release.
-- Keep migrations small, focused, and reversible where possible.
-- Test high-risk or long-running migrations on staging, and document a fallback plan in the PR.
+- Use Sentry for error capture; rely on automatic unhandled-exception capture and avoid manual double-capture.
+- For handled exceptions, either log with context or send to Sentry, not both.
 
 ## Exceptions
 
-- If you must deviate from these defaults, document the reason in the PR or code comments near the deviation.
+- Document significant deviations where the rationale would otherwise be unclear.
 - Choose the simplest deviation that solves the requirement without weakening security or test reliability.
