@@ -20,7 +20,7 @@
     {
       "name": "data-platform-software-engineering",
       "description": "Data Platform software engineering Copilot instructions (Python, Django)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "./toolkits/data-platform/software-engineering"
     },
     {

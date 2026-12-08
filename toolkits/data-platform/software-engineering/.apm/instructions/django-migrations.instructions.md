@@ -1,5 +1,6 @@
 ---
 description: Schema change workflow for Django projects running migrations against shared or production data.
+source: https://github.com/ministryofjustice/ai-toolkit/blob/main/toolkits/data-platform/software-engineering/.apm/instructions/django-migrations.instructions.md
 applyTo: "**/migrations/*.py"
 ---
 
