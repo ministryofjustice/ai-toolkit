@@ -1,6 +1,7 @@
 ---
 name: django-scaffolding
-description: Guidance for creating new Django projects, configuring environments and establishing
+description:
+  Guidance for creating new Django projects, configuring environments and establishing
   project structure. Use when scaffolding a Django application or making significant changes
   to its foundational configuration.
 ---
