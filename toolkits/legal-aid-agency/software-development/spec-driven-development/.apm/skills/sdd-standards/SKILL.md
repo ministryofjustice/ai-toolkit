@@ -18,6 +18,9 @@ technologies. Check it against the repository and raise material conflicts or
 unknowns with the user. If it is missing, inspect the repository and explain
 any uncertainty; suggest `/setup-sdd` when appropriate.
 
+For specifications and tickets, also use `sdd-test-standards` to plan
+behaviour-focused testing appropriate to the consuming project.
+
 For `/to-spec`, use the `gherkin` skill to include acceptance criteria as
 Gherkin scenarios in the specification. Trace each scenario to the relevant
 requirement or user story. Do not create step definitions unless requested.

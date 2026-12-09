@@ -25,6 +25,10 @@ When using `/to-spec`, `/to-tickets`, or creating an architecture decision recor
 load the `sdd-standards` skill and apply its relevant format and project context
 guidance. Continue to follow the invoked skill's workflow; do not replace it.
 
+When creating specifications or tickets, or using `/implement` or `/tdd`,
+load the `sdd-test-standards` skill alongside the active workflow and apply its
+testing guidance to the consuming project's context.
+
 When using `/to-spec`, also load the `gherkin` skill to express acceptance
 criteria as scenarios. When using `/to-tickets`, read the consuming project's
 root `TECHNOLOGY.md` and follow the repository routing guidance in
