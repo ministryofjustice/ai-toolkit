@@ -1,8 +1,8 @@
 ---
-name: architecture-confluence-scanner
+name: hmpps-technical-architecture-confluence-scanner
 version: 1.0.0
 description: Confluence Scanner Toolkit
-author: Architecture
+author: HMPPS Technical Architecture
 targets:
   - copilot
   - claude

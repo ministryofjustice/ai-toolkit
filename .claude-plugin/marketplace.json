@@ -42,10 +42,10 @@
       "source": "./toolkits/legal-aid-agency/software-development/java"
     },
     {
-      "name": "architecture-confluence-scanner",
-      "description": "Architecture Confluence Scanner Copilot instructions",
+      "name": "hmpps-technical-architecture-confluence-scanner",
+      "description": "HMPPS Technical Architecture Confluence Scanner Copilot skill",
       "version": "1.0.0",
-      "source": "./toolkits/architecture/confluence-scanner"
+      "source": "./toolkits/hmpps-technical-architecture/architecture/confluence-scanner"
     }
   ]
 }

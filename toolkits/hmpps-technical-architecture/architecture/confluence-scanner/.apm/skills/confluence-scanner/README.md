@@ -83,27 +83,23 @@ With [Agent Package Manager (APM)](https://microsoft.github.io/apm/), for
 Copilot, Claude Code and Codex at user scope, once this toolkit is merged:
 
 ```bash
-apm install -g ministryofjustice/ai-toolkit/toolkits/architecture/confluence-scanner#main --target copilot,claude,codex
+apm install -g ministryofjustice/ai-toolkit/toolkits/hmpps-technical-architecture/architecture/confluence-scanner#main --target copilot,claude,codex
 ```
 
-Or copy the folder into your assistant's user skill folder:
-`~/.copilot/skills/` or `~/.agents/skills/` (GitHub Copilot),
-`~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
+Or copy the folder into your assistant's user skills folder, as described in
+its own documentation.
 
 ## Dependencies
 
 - **Python 3.9 or later (required):** runs the standard-library batch helper.
   Install from [python.org](https://www.python.org/downloads/) and check with
   `python3 --version`.
-- **Atlassian MCP server (required for live scanning):** Rovo is declared in
-  APM; another approved Atlassian MCP server with Confluence read tools can be
-  used instead. Follow the [macOS](./references/install-rovo-macos.md),
-  [Windows](./references/install-rovo-windows.md) or
-  [Atlassian setup guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/).
-  Check with an authenticated, read-only Confluence request.
-- **knowcat (optional):** stores scans inside a knowledge hub and uses them for
-  explanations. Install separately when available and check your assistant's
-  available skills.
+- **Atlassian Rovo MCP server (required for live scanning):** declared in
+  APM. To set it up and sign in, follow Atlassian's
+  [getting started guide](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/)
+  and your assistant's own MCP documentation, for example
+  [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers)
+  or [Visual Studio Code](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
 
 APM declares the MCP dependency, but installation does not prove authenticated
 access. Check your assistant's configuration and sign in yourself. The scanner
