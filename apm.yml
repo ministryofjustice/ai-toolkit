@@ -31,7 +31,7 @@ marketplace:
     - name: data-platform-software-engineering
       description: Data Platform software engineering Copilot instructions (Python, Django)
       source: ./toolkits/data-platform/software-engineering
-      version: 1.0.0
+      version: 2.0.0
 
     - name: eucs-app-platforms-documentation
       description: Copilot skills for generating project documentation
