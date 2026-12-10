@@ -20,16 +20,14 @@ Locations:
 - Knowledge root: <knowledge-root>
 - Hub ID: <hub-id> (hub directory: <hub-dir>)
 - Working directory (create it; outside the knowledge root): <workdir>
-- mojrepos scripts: <mojrepos-skill-dir>/scripts
-- Writer: <writer-script> (knowcat's writer when available; otherwise
-  mojrepos's standalone writer, after store approval)
+- Skill scripts: <skill-dir>/scripts
 
 Steps (stop at the first failure and report it):
 1. gh auth status. If not authenticated, stop and report "unauthenticated".
-2. python3 <mojrepos-skill-dir>/scripts/fetch_listing.py --workdir <workdir> --knowledge-root <knowledge-root>
+2. python3 <skill-dir>/scripts/fetch_listing.py --workdir <workdir> --knowledge-root <knowledge-root>
    Exit code 1 means partial. Continue, but report the failed page.
-3. python3 <mojrepos-skill-dir>/scripts/build_queue.py --workdir <workdir> --knowledge-root <knowledge-root> --hub-id <hub-id> --terms <terms> --p1-cap <p1-cap> --extra <extra>
-4. python3 <mojrepos-skill-dir>/scripts/reread_readmes.py --workdir <workdir> --knowledge-root <knowledge-root>
+3. python3 <skill-dir>/scripts/build_queue.py --workdir <workdir> --knowledge-root <knowledge-root> --hub-id <hub-id> --terms <terms> --p1-cap <p1-cap> --extra <extra>
+4. python3 <skill-dir>/scripts/reread_readmes.py --workdir <workdir> --knowledge-root <knowledge-root>
 5. Write <workdir>/summaries.json: for each provider_id in evidence.json with
    status "re-read", give {"category": one of analytics-platform, cloud-platform,
    templates, dev-ops, data-hub, probations, prisons, terraform or unclassified,
@@ -39,7 +37,7 @@ Steps (stop at the first failure and report it):
    generated repo whose README still says "Template github repo used for new
    ... projects" is not a template unless is_template is true. Don't infer team
    ownership from names. Use "unclassified" when evidence is thin.
-6. python3 <writer-script> --hub <hub-dir> --workdir <workdir> --summaries <workdir>/summaries.json --knowledge-root <knowledge-root>
+6. python3 <skill-dir>/scripts/write_github_refresh.py --hub <hub-dir> --workdir <workdir> --summaries <workdir>/summaries.json --knowledge-root <knowledge-root>
    If it reports that a hub file changed, rerun from step 3 once, then stop.
 
 Return only:

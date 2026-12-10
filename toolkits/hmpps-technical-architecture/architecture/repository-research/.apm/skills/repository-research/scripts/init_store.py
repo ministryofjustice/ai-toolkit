@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Create the mojrepos standalone store: a minimal knowledge hub mojrepos can write to.
+"""Create the repository-research store: a minimal knowledge hub the skill writes to.
 
-Use only when knowcat is not installed and the user has approved the location
-and the standing listing scope. The layout matches a knowcat hub (root
-hubs.md row, <hub>/index.md with registration and coverage tables,
-<hub>/sources/github/), so knowcat can adopt the store later without migration.
+Use only when the user has approved the location and the standing listing
+scope. The layout is a root hubs.md row, <hub>/index.md with registration and
+coverage tables, and <hub>/sources/github/.
 
 Usage:
   python3 init_store.py --knowledge-root DIR --approval "user's words" [--save-config]
-        [--hub-id mojrepos-kb] [--name "mojrepos kb"] [--org ministryofjustice] [--dry-run]
+        [--hub-id repository-research-kb] [--name "repository-research kb"]
+        [--org ministryofjustice] [--dry-run]
 
 Creates the knowledge root and hubs.md if missing, then the hub folder. Does
 nothing if the hub ID is already registered. Refuses to use an existing
@@ -27,7 +27,7 @@ from urllib.parse import quote
 
 from common import config_path, die, split_row, utc_now
 
-REGISTRATION = "mojrepos-org-visibility-listing"
+REGISTRATION = "repository-research-org-visibility-listing"
 HUBS_HEADER = """# Knowledge hubs
 
 | Hub ID | Name | Aliases | Scope | Relative index path |
@@ -67,10 +67,10 @@ def index_text(hub_id: str, name: str, org: str, approval: str, created: str) ->
     """Return the new hub's index.md."""
     scope = (
         f"`{org}` org repository listing via `gh api orgs/{org}/repos?type=all`, metadata only. "
-        "**Standing approval:** (a) recurring metadata-only listing when mojrepos is invoked and "
-        "the last successful read is older than 14 days; (b) re-reading queued repositories at "
-        "metadata + root README depth only (no source code, sub-documents, linked repositories, "
-        "issues or PRs)."
+        "**Standing approval:** (a) recurring metadata-only listing when repository-research is "
+        "invoked and the last successful read is older than 14 days; (b) re-reading queued "
+        "repositories at metadata + root README depth only (no source code, sub-documents, "
+        "linked repositories, issues or PRs)."
     )
     not_run_row = (
         "| "
@@ -85,7 +85,7 @@ def index_text(hub_id: str, name: str, org: str, approval: str, created: str) ->
 Hub ID: `{hub_id}`
 Aliases: none
 Scope: MoJ GitHub repository discovery, categorisation and inventory, created by
-mojrepos as a standalone store on {created}. knowcat can adopt this hub as it is.
+the repository-research skill on {created}.
 
 ## Start here
 
@@ -116,8 +116,8 @@ def main() -> int:
         required=True,
         help="the user's own words approving the location and standing scope",
     )
-    ap.add_argument("--hub-id", default="mojrepos-kb")
-    ap.add_argument("--name", default="mojrepos kb")
+    ap.add_argument("--hub-id", default="repository-research-kb")
+    ap.add_argument("--name", default="repository-research kb")
     ap.add_argument("--org", default="ministryofjustice")
     ap.add_argument("--save-config", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -166,7 +166,7 @@ def main() -> int:
                 cell(a.name.strip()),
                 "none",
                 "MoJ GitHub repository listing, queue and research records "
-                "(mojrepos standalone store)",
+                "(repository-research store)",
                 f"[{cell(a.name.strip())}/index.md](./{quote(a.name.strip())}/index.md)",
             ]
         )

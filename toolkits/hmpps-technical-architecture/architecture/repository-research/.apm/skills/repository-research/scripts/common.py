@@ -1,4 +1,4 @@
-"""Shared helpers for mojrepos collection scripts (read-only; no hub writes)."""
+"""Shared helpers for repository-research collection scripts (read-only; no hub writes)."""
 
 __all__ = [
     "DEFAULT_HUB_ID",
@@ -31,7 +31,7 @@ from pathlib import Path
 from typing import Any, NoReturn
 from urllib.parse import unquote
 
-# Shared with the writer (shipped identically in knowcat) so table parsing stays in one place.
+# Shared with the writer so table parsing stays in one place.
 from write_github_refresh import read_table, split_row
 
 CONFIG_HELP = (
@@ -39,7 +39,7 @@ CONFIG_HELP = (
     'variable, or {"knowledge_root": "/path"} in '
     "${XDG_CONFIG_HOME:-~/.config}/knowledge-hubs/config.json"
 )
-DEFAULT_HUB_ID = "mojrepos-kb"
+DEFAULT_HUB_ID = "repository-research-kb"
 
 
 def config_path() -> Path:

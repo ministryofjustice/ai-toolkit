@@ -3,7 +3,7 @@
 
 Read-only for the hub. Reads listing.json from the workdir plus the hub's
 visibility listing, refresh queue and per-repository records. Writes queue.json
-to the workdir for reread_readmes.py and the knowcat writer.
+to the workdir for reread_readmes.py and write_github_refresh.py.
 
 Usage:
   python3 build_queue.py --workdir DIR [--hub HUB | --hub-id ID] [--knowledge-root DIR]
