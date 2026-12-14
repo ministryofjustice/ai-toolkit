@@ -1,0 +1,12 @@
+---
+name: legal-aid-agency-architecture
+version: 1.0.0
+description: Legal Aid Agency Architecture Toolkit
+author: Legal Aid Agency
+targets:
+  - copilot
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+scripts: {}
