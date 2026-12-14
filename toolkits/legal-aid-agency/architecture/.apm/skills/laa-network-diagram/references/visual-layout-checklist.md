@@ -4,10 +4,17 @@ Complete both passes before handing off a network diagram.
 
 ## Mandatory visual layout pass
 
-Open or render every changed page and inspect the rendered output at normal
-reading zoom. Repeat edit, render, and inspection until every page passes, then
-re-open the final saved file because routing and text wrapping can shift on
-save.
+Run `python3 scripts/drawio_helper.py lint <file.drawio>` first so mechanical
+XML defects (`html=1;` missing on `<br>`/`<b>` labels, duplicate IDs, dangling
+or self-loop edges) fail fast before rendering.
+
+Render every changed page with
+`python3 scripts/drawio_helper.py export <file.drawio> <out.png> --page <idx>`
+(which uses `--scale 1 --border 20` by default; avoid `--scale 2` on large
+~3500×2700 LAA canvases because Chromium's tile memory limit silently clips the
+bottom of the image). Inspect the rendered output at normal reading zoom,
+repeating edit, lint, render, and inspection until every page passes. Re-render
+after the final save because routing and text wrapping can shift on save.
 
 1. **Label padding:** Every label fits inside its owning shape with visible
    padding on all sides. Resize the shape or shorten the label rather than

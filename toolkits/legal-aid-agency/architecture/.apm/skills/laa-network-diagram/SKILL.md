@@ -51,11 +51,14 @@ flagged as proposed or assumed.
 ## 3. Inspect the closest LAA example
 
 Read [the LAA network examples reference](references/network-examples.md) and
-inspect only the closest matching file in `resources/examples/` using
-`drawio-list_pages` and `drawio-get_page`. Extract boundary hierarchy, label
-density, connector semantics, title placement, and legends. Examples are
-anonymised structural references: keep them separate from your deliverable and
-build the output exclusively from `resources/Template_NetworkDiagram.drawio`.
+inspect only the closest matching file in `resources/examples/`. Use
+`python3 scripts/drawio_helper.py inspect <example.drawio>` (resolved from the
+skill directory) so embedded base64 icons do not bloat context; fall back to
+`drawio-list_pages` and `drawio-get_page` only if Python is unavailable. Extract
+boundary hierarchy, label density, connector semantics, title placement, and
+legends. Examples are anonymised structural references: keep them separate from
+your deliverable and build the output exclusively from
+`resources/Template_NetworkDiagram.drawio`.
 
 ## 4. Create the working copy
 
@@ -66,7 +69,7 @@ output path before making any structural edit.
 If the output path already exists, update it only when the user asked to update
 it, preserving intentional annotations and unrelated pages.
 
-## 5. Adapt the template via Draw.io MCP
+## 5. Adapt the template
 
 Treat the copied template as the primary design system. Apply this reuse order:
 
@@ -109,22 +112,32 @@ consistent.
 - Include availability zones, replicas, firewall rules, ports, or scaling
   settings only when evidenced.
 
-### Draw.io MCP editing sequence
+### Editing sequence
 
-1. Call `drawio-list_pages` on the working file.
-2. Call `drawio-get_page` for the target page.
-3. Modify the copied template's `<mxGraphModel>` in place (unique cell IDs,
-   XML-escaped labels, every edge with an `<mxGeometry>` child).
-4. Call `drawio-set_page` with a single plain `<mxGraphModel>` (never the whole
-   `<mxfile>`) to update only the target page.
-5. Call `drawio-get_page` again to confirm the saved page contains the expected
-   systems, connections, and labels.
-6. Optionally call `drawio-open_drawio_xml` with `routing: "libavoid"` for
-   dense hand-positioned network diagrams when the user wants visual review.
+`Template_NetworkDiagram.drawio` is ~190 KB because of embedded base64 PNG
+icons. Choose the editing path by page size:
 
-If the Draw.io MCP is unavailable, still start from a byte-for-byte copy of the
-template, apply XML-aware edits to the working copy, and report the missing MCP
-as a tooling limitation.
+- **Large base64-embedded pages (> ~30 KB, including the bundled template):**
+  1. Run `python3 scripts/drawio_helper.py inspect <working.drawio>` to read
+     layers, cell IDs, coordinates, labels, and edges without loading base64
+     payloads into context.
+  2. Apply XML-aware edits in place on `<working.drawio>` (for example with
+     Python `xml.etree.ElementTree`), preserving embedded icon styles and
+     ensuring unique IDs, XML-escaped labels, `html=1;` on any HTML-formatted
+     label, and an `<mxGeometry>` child on every edge.
+  3. Run `python3 scripts/drawio_helper.py lint <working.drawio>` and
+     `drawio-list_pages` (with an absolute path) to confirm zero XML hygiene
+     issues and valid page structure.
+- **Small plain-XML pages (<= ~30 KB):**
+  1. Call `drawio-list_pages` and `drawio-get_page` (using absolute paths).
+  2. Modify the `<mxGraphModel>` in place and write back with `drawio-set_page`
+     (a single plain `<mxGraphModel>`, never the whole `<mxfile>`).
+  3. Run `python3 scripts/drawio_helper.py lint <working.drawio>` or
+     `drawio-get_page` to verify the saved page.
+
+Call `drawio-search_shapes` when a new stencil is needed, and optionally call
+`drawio-open_drawio_xml` with `routing: "libavoid"` for small plain-XML diagrams
+when the user wants an interactive browser preview.
 
 ## 6. Run the visual layout pass and hand off
 
