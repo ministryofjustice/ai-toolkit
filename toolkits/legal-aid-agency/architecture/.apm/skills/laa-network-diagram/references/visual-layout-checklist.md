@@ -5,16 +5,20 @@ Complete both passes before handing off a network diagram.
 ## Mandatory visual layout pass
 
 Run `python3 scripts/drawio_helper.py lint <file.drawio>` first so mechanical
-XML defects (`html=1;` missing on `<br>`/`<b>` labels, duplicate IDs, dangling
-or self-loop edges) fail fast before rendering.
+XML defects (`html=1;` missing on `<br>`/`<b>` labels, duplicate IDs, orphan
+parents, unattached or self-loop edges, `exitY=1` on bottom-labelled icons, and
+leftover template placeholders) fail fast before rendering.
 
 Render every changed page with
 `python3 scripts/drawio_helper.py export <file.drawio> <out.png> --page <idx>`
-(which uses `--scale 1 --border 20` by default; avoid `--scale 2` on large
-~3500×2700 LAA canvases because Chromium's tile memory limit silently clips the
-bottom of the image). Inspect the rendered output at normal reading zoom,
-repeating edit, lint, render, and inspection until every page passes. Re-render
-after the final save because routing and text wrapping can shift on save.
+(uses `--scale 1 --border 20` by default; avoid `--scale 2` on large ~3500×2700
+LAA canvases because Chromium's tile memory limit silently clips the bottom of
+the image). Save the final rendered PNG alongside the `.drawio` output (e.g.
+`<output>.png`, or `<output>-page-<idx>.png` for multi-page diagrams) unless the
+user asks for `.drawio` only. Inspect the rendered output at normal reading
+zoom, repeating edit, lint, render, and inspection until every page passes.
+Re-render after the final save because routing and text wrapping can shift on
+save.
 
 1. **Label padding:** Every label fits inside its owning shape with visible
    padding on all sides. Resize the shape or shorten the label rather than
@@ -49,8 +53,9 @@ Confirm every item before handoff:
       relationship where known.
 - [ ] Proposed, optional, or inferred elements are visually distinct (dashed
       lines and legend).
-- [ ] No secrets, credentials, tokens, hostnames, personal data, or unsupported
-      operational claims appear.
+- [ ] No secrets, credentials, tokens, personal data, private/internal IP
+      addresses, unapproved hostnames, or unsupported operational claims appear
+      (documented public or service domains are fine).
 - [ ] Every changed page has been visually rendered or opened and passes all six
       layout checks above.
 - [ ] The saved `.drawio` file is valid and visually consistent with the closest

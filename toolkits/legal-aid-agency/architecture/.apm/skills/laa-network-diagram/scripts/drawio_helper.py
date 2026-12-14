@@ -20,6 +20,21 @@ from pathlib import Path
 
 HTML_TAG_RE = re.compile(r"<(?:br|b|i|u|div|span|font|p|ul|ol|li)\b", re.IGNORECASE)
 DATA_URI_RE = re.compile(r"image=data:image/[^;]+;[^;]*")
+EXIT_Y_BOTTOM_RE = re.compile(r"(?:^|;)exitY=1(?:\.0+)?(?:;|$)")
+TEMPLATE_PLACEHOLDERS = (
+    "YOUR-NAMESPACE",
+    "YOUR APPLICATION NAME",
+    "Your APP",
+    "Use Below Images",
+    "Example ECS Service",
+    "EXample ECS Service",
+    "Author · Date",
+    "Author &middot; Date",
+    "your queue name",
+    "Your Service",
+    "Extra Service",
+    "OTHER SERVICE REACHABLE VIA INTERNET",
+)
 
 
 def load_diagram_model(diagram: ET.Element) -> ET.Element:
@@ -52,57 +67,110 @@ def iter_pages(path: Path) -> list[tuple[int, str, str, ET.Element]]:
     return pages
 
 
+def redact_style(style: str) -> str:
+    return DATA_URI_RE.sub("image=<base64>", style)
+
+
 def compact_style(style: str) -> str:
-    cleaned = DATA_URI_RE.sub("image=<base64>", style)
+    cleaned = redact_style(style)
     return cleaned[:100] + ("..." if len(cleaned) > 100 else "")
+
+
+def _iter_cells(root_el: ET.Element) -> list[tuple[str, ET.Element, str]]:
+    """Yield (id, mxCell, label) for mxCell and object/UserObject wrappers."""
+    out: list[tuple[str, ET.Element, str]] = []
+    for child in root_el:
+        if child.tag in ("object", "UserObject"):
+            cell = child.find("mxCell")
+            if cell is not None:
+                out.append((child.attrib.get("id", ""), cell, child.attrib.get("label", "")))
+        elif child.tag == "mxCell":
+            out.append((child.attrib.get("id", ""), child, child.attrib.get("value", "")))
+    return out
+
+
+def _abs_origin(cid: str, cell_map: dict[str, ET.Element]) -> tuple[float, float] | None:
+    """Compute absolute (x, y) on the canvas by summing parent container offsets."""
+    cell = cell_map.get(cid)
+    if cell is None:
+        return None
+    geom = cell.find("mxGeometry")
+    if geom is None or geom.attrib.get("relative") == "1":
+        return None
+    x = float(geom.attrib.get("x", "0"))
+    y = float(geom.attrib.get("y", "0"))
+    seen = {cid}
+    parent = cell.attrib.get("parent", "")
+    while parent and parent not in ("0", "1") and parent not in seen:
+        seen.add(parent)
+        pcell = cell_map.get(parent)
+        if pcell is None:
+            break
+        if pcell.attrib.get("parent") == "0":
+            break
+        pgeom = pcell.find("mxGeometry")
+        if pgeom is not None and pgeom.attrib.get("relative") != "1":
+            x += float(pgeom.attrib.get("x", "0"))
+            y += float(pgeom.attrib.get("y", "0"))
+        parent = pcell.attrib.get("parent", "")
+    return (x, y)
 
 
 def cmd_inspect(args: argparse.Namespace) -> int:
     pages = iter_pages(Path(args.file))
-    print(f"File: {args.file} ({len(pages)} page(s))")
+    want_cells = set(args.cell or [])
+    if not want_cells:
+        print(f"File: {args.file} ({len(pages)} page(s))")
+    found_cells: set[str] = set()
+
     for idx, pid, name, model in pages:
         if args.page is not None and idx != args.page and name != str(args.page):
             continue
-        w = model.attrib.get("pageWidth", "?")
-        h = model.attrib.get("pageHeight", "?")
-        print(f"\n=== Page {idx}: {name} (id={pid}, {w}x{h}) ===")
         root_el = model.find("root")
         if root_el is None:
             continue
+
+        entries = _iter_cells(root_el)
+        cell_map = {cid: cell for cid, cell, _ in entries if cid}
+
+        if want_cells:
+            for cid, cell, label in entries:
+                if cid not in want_cells:
+                    continue
+                found_cells.add(cid)
+                kind = "edge" if cell.attrib.get("edge") == "1" else ("vertex" if cell.attrib.get("vertex") == "1" else "layer/cell")
+                print(f"=== Cell {cid} ({kind}, page {idx}: {name}) ===")
+                print(f"  parent: {cell.attrib.get('parent', '')}")
+                if kind == "edge":
+                    print(f"  source: {cell.attrib.get('source', '')}")
+                    print(f"  target: {cell.attrib.get('target', '')}")
+                geom = cell.find("mxGeometry")
+                print(f"  geom:   {_fmt_geom(geom)}")
+                abs_xy = _abs_origin(cid, cell_map)
+                if abs_xy is not None:
+                    print(f"  abs_xy: ({abs_xy[0]:g}, {abs_xy[1]:g})")
+                print(f"  value:  {label!r}")
+                print(f"  style:  {redact_style(cell.attrib.get('style', ''))}")
+            continue
+
+        w = model.attrib.get("pageWidth", "?")
+        h = model.attrib.get("pageHeight", "?")
+        print(f"\n=== Page {idx}: {name} (id={pid}, {w}x{h}) ===")
 
         layers = []
         vertices = []
         edges = []
 
-        for child in root_el:
-            if child.tag in ("object", "UserObject"):
-                cell = child.find("mxCell")
-                cid = child.attrib.get("id", "")
-                label = child.attrib.get("label", "")
-                parent = cell.attrib.get("parent", "") if cell is not None else ""
-                if parent == "0":
-                    layers.append((cid, label))
-                elif cell is not None and cell.attrib.get("vertex") == "1":
-                    geom = cell.find("mxGeometry")
-                    coords = _fmt_geom(geom)
-                    vertices.append((cid, parent, coords, label, compact_style(cell.attrib.get("style", ""))))
-                continue
-
-            if child.tag != "mxCell":
-                continue
-
-            cid = child.attrib.get("id", "")
-            parent = child.attrib.get("parent", "")
-            val = child.attrib.get("value", "")
-            style = child.attrib.get("style", "")
-
+        for cid, cell, val in entries:
+            parent = cell.attrib.get("parent", "")
+            style = cell.attrib.get("style", "")
             if parent == "0":
                 layers.append((cid, val or "(default layer)"))
-            elif child.attrib.get("vertex") == "1":
-                geom = child.find("mxGeometry")
+            elif cell.attrib.get("vertex") == "1":
+                geom = cell.find("mxGeometry")
                 vertices.append((cid, parent, _fmt_geom(geom), val, compact_style(style)))
-            elif child.attrib.get("edge") == "1":
-                edges.append((cid, child.attrib.get("source", ""), child.attrib.get("target", ""), val))
+            elif cell.attrib.get("edge") == "1":
+                edges.append((cid, cell.attrib.get("source", ""), cell.attrib.get("target", ""), val))
 
         print(f"\nLayers ({len(layers)}):")
         for lid, lname in layers:
@@ -117,6 +185,12 @@ def cmd_inspect(args: argparse.Namespace) -> int:
         for cid, src, tgt, val in edges:
             short_val = " ".join(val.split())[:60]
             print(f"  {cid}: {src} -> {tgt} label={short_val!r}")
+
+    if want_cells:
+        missing = sorted(want_cells - found_cells)
+        if missing:
+            print(f"Cell ID(s) not found: {', '.join(missing)}", file=sys.stderr)
+            return 1
     return 0
 
 
@@ -131,12 +205,17 @@ def _fmt_geom(geom: ET.Element | None) -> str:
 
 
 def cmd_lint(args: argparse.Namespace) -> int:
-    pages = iter_pages(Path(args.file))
+    path = Path(args.file)
+    pages = iter_pages(path)
     errors: list[str] = []
+    warnings: list[str] = []
+    check_placeholders = not args.allow_placeholders and path.name != "Template_NetworkDiagram.drawio"
 
     for idx, _, name, model in pages:
         prefix = f"[page {idx} '{name}']"
         ids: set[str] = set()
+        vertex_styles: dict[str, str] = {}
+
         for el in model.iter():
             if el.tag in ("mxCell", "object", "UserObject"):
                 cid = el.attrib.get("id")
@@ -147,16 +226,34 @@ def cmd_lint(args: argparse.Namespace) -> int:
 
         for cell in model.iter("mxCell"):
             cid = cell.attrib.get("id", "<no-id>")
+            if cell.attrib.get("vertex") == "1" and cid != "<no-id>":
+                vertex_styles[cid] = cell.attrib.get("style", "")
+
+        for cell in model.iter("mxCell"):
+            cid = cell.attrib.get("id", "<no-id>")
             val = cell.attrib.get("value", "")
             style = cell.attrib.get("style", "")
+            parent = cell.attrib.get("parent")
+
+            if parent and parent not in ids:
+                errors.append(f"{prefix} cell {cid} has orphan parent '{parent}'")
 
             if HTML_TAG_RE.search(val) and "html=1" not in style:
                 errors.append(
                     f"{prefix} cell {cid} has HTML markup in value but lacks 'html=1' in style: {val[:60]!r}"
                 )
 
+            if check_placeholders and val:
+                for token in TEMPLATE_PLACEHOLDERS:
+                    if token in val:
+                        warnings.append(
+                            f"{prefix} cell {cid} still contains template placeholder {token!r}"
+                        )
+                        break
+
             if cell.attrib.get("edge") == "1":
-                if cell.find("mxGeometry") is None:
+                geom = cell.find("mxGeometry")
+                if geom is None:
                     errors.append(f"{prefix} edge {cid} is missing <mxGeometry> child")
                 src = cell.attrib.get("source")
                 tgt = cell.attrib.get("target")
@@ -166,14 +263,31 @@ def cmd_lint(args: argparse.Namespace) -> int:
                     errors.append(f"{prefix} edge {cid} references unknown target '{tgt}'")
                 if src and tgt and src == tgt:
                     errors.append(f"{prefix} edge {cid} is a self-loop on '{src}'")
+                if not src or not tgt:
+                    warnings.append(
+                        f"{prefix} edge {cid} is unattached (source={src!r}, target={tgt!r})"
+                    )
+                if src and EXIT_Y_BOTTOM_RE.search(style):
+                    src_style = vertex_styles.get(src, "")
+                    if "verticalLabelPosition=bottom" in src_style:
+                        warnings.append(
+                            f"{prefix} edge {cid} exits bottom (exitY=1) of bottom-labelled vertex '{src}' (may slice through label)"
+                        )
 
-    if errors:
-        print(f"LINT FAILED ({len(errors)} issue(s)):", file=sys.stderr)
+    if warnings:
+        print(f"LINT WARNINGS ({len(warnings)}):", file=sys.stderr)
+        for warn in warnings:
+            print(f"  - {warn}", file=sys.stderr)
+
+    if errors or (args.strict and warnings):
+        total = len(errors) + (len(warnings) if args.strict else 0)
+        print(f"LINT FAILED ({total} issue(s)):", file=sys.stderr)
         for err in errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print(f"LINT OK: {args.file} ({len(pages)} page(s), 0 issues)")
+    warn_note = f", {len(warnings)} warning(s)" if warnings else ""
+    print(f"LINT OK: {args.file} ({len(pages)} page(s), 0 errors{warn_note})")
     return 0
 
 
@@ -241,10 +355,29 @@ def main() -> int:
     p_inspect = sub.add_parser("inspect", help="Print compact structure without base64 bloat")
     p_inspect.add_argument("file")
     p_inspect.add_argument("--page", type=int, default=None, help="Zero-based page index")
+    p_inspect.add_argument(
+        "--cell",
+        action="append",
+        default=None,
+        help="Inspect specific cell ID(s) with full value, redacted style, and absolute coordinates",
+    )
     p_inspect.set_defaults(func=cmd_inspect)
 
-    p_lint = sub.add_parser("lint", help="Check XML hygiene (html=1, ids, edges)")
+    p_lint = sub.add_parser(
+        "lint",
+        help="Check XML hygiene (html=1, ids, orphan parents, edges, bottom-label exits, placeholders)",
+    )
     p_lint.add_argument("file")
+    p_lint.add_argument(
+        "--strict",
+        action="store_true",
+        help="Exit non-zero if any warnings are reported",
+    )
+    p_lint.add_argument(
+        "--allow-placeholders",
+        action="store_true",
+        help="Suppress warnings about leftover template placeholder strings",
+    )
     p_lint.set_defaults(func=cmd_lint)
 
     p_export = sub.add_parser("export", help="Render a page to PNG via draw.io Desktop CLI")

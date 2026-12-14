@@ -17,7 +17,9 @@ current repository. Infer or confirm:
 
 - scope: current state, proposed state, or both;
 - target environment when relevant (development, pre-production, production);
-- output path, defaulting to `docs/architecture/<repository-name>-network-lld.drawio`;
+- output path, defaulting to `docs/architecture/<repository-name>-network-lld.drawio`
+  (with a sibling `.png` rendered during the final visual pass unless the user
+  asks for `.drawio` only);
 - any issue, ADR, design note, or acceptance criteria describing proposed
   changes.
 
@@ -115,41 +117,39 @@ consistent.
 ### Editing sequence
 
 `Template_NetworkDiagram.drawio` is ~190 KB because of embedded base64 PNG
-icons. Choose the editing path by page size:
+icons. Keep base64 payloads out of context by using the helper script and the
+cell index:
 
-- **Large base64-embedded pages (> ~30 KB, including the bundled template):**
-  1. Run `python3 scripts/drawio_helper.py inspect <working.drawio>` to read
-     layers, cell IDs, coordinates, labels, and edges without loading base64
-     payloads into context.
-  2. Apply XML-aware edits in place on `<working.drawio>` (for example with
-     Python `xml.etree.ElementTree`), preserving embedded icon styles and
-     ensuring unique IDs, XML-escaped labels, `html=1;` on any HTML-formatted
-     label, and an `<mxGeometry>` child on every edge.
-  3. Run `python3 scripts/drawio_helper.py lint <working.drawio>` and
-     `drawio-list_pages` (with an absolute path) to confirm zero XML hygiene
-     issues and valid page structure.
-- **Small plain-XML pages (<= ~30 KB):**
-  1. Call `drawio-list_pages` and `drawio-get_page` (using absolute paths).
-  2. Modify the `<mxGraphModel>` in place and write back with `drawio-set_page`
-     (a single plain `<mxGraphModel>`, never the whole `<mxfile>`).
-  3. Run `python3 scripts/drawio_helper.py lint <working.drawio>` or
-     `drawio-get_page` to verify the saved page.
+1. Read [the template cell map](resources/template-map.md) for reusable cell
+   IDs, parent IDs, and absolute canvas coordinates. Run
+   `python3 scripts/drawio_helper.py inspect <working.drawio> --cell <id>`
+   whenever you need a cell's full untruncated label or style, or omit `--cell`
+   for a full summary of a non-template diagram.
+2. Apply XML-aware edits in place on `<working.drawio>` (for example with
+   Python `xml.etree.ElementTree`), preserving embedded icon styles and
+   ensuring unique IDs, XML-escaped labels, `html=1;` on any HTML-formatted
+   label, and an `<mxGeometry>` child on every edge.
+3. Run `python3 scripts/drawio_helper.py lint <working.drawio>` and
+   `drawio-list_pages` (with an absolute path) to confirm zero XML hygiene
+   errors, no leftover placeholders, and valid page structure.
 
-Call `drawio-search_shapes` when a new stencil is needed, and optionally call
-`drawio-open_drawio_xml` with `routing: "libavoid"` for small plain-XML diagrams
-when the user wants an interactive browser preview.
+If you are updating a pre-existing plain-XML diagram (<= ~30 KB, no embedded
+base64 icons), you may instead edit via `drawio-get_page` and `drawio-set_page`
+(passing a single `<mxGraphModel>`). Call `drawio-search_shapes` only when a
+needed stencil is absent from the template.
 
 ## 6. Run the visual layout pass and hand off
 
 Read [the visual layout and review checklist](references/visual-layout-checklist.md)
-and verify every changed page against it before handing off. Render or open
-every changed page at normal reading zoom and re-open after the final save; if
-neither Draw.io MCP nor a Draw.io CLI/exporter can render the file, report that
-visual validation is blocked rather than calling the diagram review-ready.
+and verify every changed page against it before handing off. Render every
+changed page to a sibling `.png` (for example `<output>.png`), inspect it at
+normal reading zoom, and re-render after the final save; if neither Draw.io MCP
+nor a Draw.io CLI/exporter can render the file, report that visual validation is
+blocked rather than calling the diagram review-ready.
 
 Report in the handoff:
 
-- the output path;
+- the output `.drawio` (and sibling `.png`) path(s);
 - the template elements reused and any removed placeholders;
 - the repository evidence used;
 - the principal assumptions;

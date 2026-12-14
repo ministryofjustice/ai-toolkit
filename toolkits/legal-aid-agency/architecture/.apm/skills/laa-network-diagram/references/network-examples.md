@@ -42,13 +42,16 @@ about the LAA estate.
 
 ## Inspecting an example
 
-Use the Draw.io MCP rather than parsing raw XML manually:
+Use `drawio_helper.py` rather than loading raw XML (the examples contain large
+embedded base64 icons):
 
-1. Call `drawio-list_pages` to discover the available views.
-2. Call `drawio-get_page` for only the page relevant to the target design.
-3. Note boundary hierarchy, visual vocabulary, legend structure, and label
+1. Run `python3 scripts/drawio_helper.py inspect resources/examples/<example.drawio>`
+   (pass `--page <idx>` to inspect a single page, or `--cell <id>` for full
+   style and coordinates of one cell). Fall back to `drawio-list_pages` and
+   `drawio-get_page` only if Python is unavailable.
+2. Note boundary hierarchy, visual vocabulary, legend structure, and label
    density.
-4. Return to your working copy of `resources/Template_NetworkDiagram.drawio` and
+3. Return to your working copy of `resources/Template_NetworkDiagram.drawio` and
    reproduce the useful conventions with target-repository evidence.
 
 Never merge example XML wholesale into a deliverable: doing so can carry over
