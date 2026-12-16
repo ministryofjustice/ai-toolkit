@@ -30,3 +30,12 @@ copilot plugin install drawio@drawio
 - **draw.io Desktop** *(recommended)* — enables headless PNG rendering via
   `drawio_helper.py export` for visual layout checks (on macOS:
   `brew install --cask drawio`).
+
+## Recommended models
+
+Based on current testing of `laa-network-diagram`:
+
+- **Gemini 4 Neon** *(recommended)* — highest diagram accuracy by a clear
+  margin.
+- **GPT 6.1 Sol** — produces reasonably good output, though less accurate than Neon.
+- **GPT 6.1 Luna** — lowest cost option, with lower accuracy.
