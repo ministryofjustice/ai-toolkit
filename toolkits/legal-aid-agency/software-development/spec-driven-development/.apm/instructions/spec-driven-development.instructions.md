@@ -12,9 +12,14 @@ Use project context and repository evidence to establish whether Forge is in
 use; do not assume it is present because this package is installed.
 
 When designing or implementing UI views, components or journeys, including
-Forge, or creating specifications or tickets for UI implementation, load the
-`gds` skill alongside the active workflow and check for relevant GOV.UK Design
-System patterns and components.
+Forge or `/prototype` variants, or creating specifications or tickets for UI
+implementation, load the `gds` skill alongside the active workflow and check
+for relevant GOV.UK Design System patterns and components.
+
+When evaluating the user experience, usability, or accessibility of built UI
+views, journeys, or prototypes, use the `/ux-review` skill to run a read-only
+Nielsen heuristic, multi-persona, GDS/Forge, and WCAG 2.2 AA review before
+turning approved findings into `/to-tickets` or `/to-spec` work.
 
 Do not consider a ticket complete until the project's applicable linting and
 testing tools have passed. Fix failures caused by or directly related to the
