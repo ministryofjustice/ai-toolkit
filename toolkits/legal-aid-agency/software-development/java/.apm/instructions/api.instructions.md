@@ -18,6 +18,7 @@ applyTo: "**/*.java,**/*openapi*.yml,**/*openapi*.yaml,**/*openapi*.json,**/open
 ## Validation and Responses
 
 - Validate external request models at entry points using Jakarta Bean Validation and contract-defined constraints.
+- Limit request-boundary validation to shape, type and field constraints. Keep cross-field and business-rule validation in the layer that owns the rule: the service layer by default, or the aggregate or decider in event-sourced services.
 - Keep cross-field and business-rule validation in the service/domain layer.
 - Return contract-defined status codes, headers, response models and errors without exposing internal implementation details.
 - Bound growing collection reads with contract-defined pagination.

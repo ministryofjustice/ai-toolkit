@@ -8,7 +8,7 @@
     {
       "name": "universal",
       "description": "Universal Copilot instructions for all Ministry of Justice repositories",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "source": "./toolkits/universal"
     },
     {
@@ -20,7 +20,7 @@
     {
       "name": "data-platform-software-engineering",
       "description": "Data Platform software engineering Copilot instructions (Python, Django)",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "source": "./toolkits/data-platform/software-engineering"
     },
     {
@@ -28,6 +28,12 @@
       "description": "Copilot skills for generating project documentation",
       "version": "1.0.0",
       "source": "./toolkits/eucs-app-platforms/documentation"
+    },
+    {
+      "name": "integration-hub-engineering",
+      "description": "Integration Hub Engineering Copilot instructions",
+      "version": "1.2.1",
+      "source": "./toolkits/integration-hub/engineering"
     },
     {
       "name": "legal-aid-agency-software-development-java",
