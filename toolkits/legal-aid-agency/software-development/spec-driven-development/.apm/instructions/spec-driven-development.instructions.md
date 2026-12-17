@@ -16,6 +16,9 @@ Forge or `/prototype` variants, or creating specifications or tickets for UI
 implementation, load the `gds` skill alongside the active workflow and check
 for relevant GOV.UK Design System patterns and components.
 
+When designing, specifying, prototyping, or testing UI journeys, read
+`PERSONAS.md` (or `docs/ux/personas.md`) if present.
+
 When evaluating the user experience, usability, or accessibility of built UI
 views, journeys, or prototypes, use the `/ux-review` skill to run a read-only
 Nielsen heuristic, multi-persona, GDS/Forge, and WCAG 2.2 AA review before
