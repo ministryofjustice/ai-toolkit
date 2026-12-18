@@ -176,6 +176,23 @@ the root's `hubs.md`, unless you name another hub. If that hub doesn't exist
 yet, the skill creates it with `scripts/init_store.py` once you approve where it
 goes.
 
+## Using it with knowledge-catalogue
+
+mojrepos works on its own. If the optional
+[knowledge-catalogue](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/knowledge-catalogue)
+skill is also installed, the two work together:
+
+- knowledge-catalogue becomes the only writer to your knowledge hubs. mojrepos
+  collects and categorises GitHub evidence and hands it over, and
+  knowledge-catalogue saves it with mojrepos's `write_github_refresh.py`.
+- knowledge-catalogue can ask mojrepos to collect evidence for one of its hubs.
+- A store mojrepos created on its own can be adopted by knowledge-catalogue as
+  it is.
+
+The rules are in the handoff contract, which ships with knowledge-catalogue.
+mojrepos supports contract version 1 and won't hand over if the versions
+differ.
+
 ## Supported assistants
 
 | Assistant                                            | Support                                                    |
@@ -226,6 +243,8 @@ test of every assistant or authenticated MCP connection.
 Change the source in
 [ministryofjustice/ai-toolkit](https://github.com/ministryofjustice/ai-toolkit)
 under `toolkits/technical-architecture/mojrepos/`,
-bump the toolkit version, and open a pull request.
+bump the toolkit version, and open a pull request. If you change
+`scripts/write_github_refresh.py` or the handoff behaviour, check the handoff
+contract in knowledge-catalogue and raise its version if the packet changes.
 
 Licence: MIT.

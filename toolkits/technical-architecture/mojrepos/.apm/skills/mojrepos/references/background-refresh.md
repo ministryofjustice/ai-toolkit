@@ -21,6 +21,9 @@ Locations:
 - Hub ID: <hub-id> (hub directory: <hub-dir>)
 - Working directory (create it; outside the knowledge root): <workdir>
 - Skill scripts: <skill-dir>/scripts
+- Writer: <skill-dir>/scripts/write_github_refresh.py. This is also the
+  writer knowledge-catalogue uses, so run it whether or not knowledge-catalogue
+  is installed.
 
 Steps (stop at the first failure and report it):
 1. gh auth status. If not authenticated, stop and report "unauthenticated".
