@@ -6,7 +6,7 @@ metadata:
   argument-hint: "help | setup | learn <hub> | refresh [hub] [source] | session [hub] | explain [hub] [topic] | list <hub> [links|repos]"
 ---
 
-<!-- cspell:ignore Pltform -->
+<!-- cspell:ignore Pltform --> <!-- codespell:ignore -->
 
 # Knowcat
 
@@ -170,7 +170,7 @@ Examples:
    - Match explicit hub names case-insensitively; quoted multiword values stay together.
    - If hub name doesn't exactly match but is close (typo, abbreviation), offer
      correction or list similar hubs:
-     - "Pltform" → "Did you mean: Platform Hub?"
+     - "Pltform" → "Did you mean: Platform Hub?" <!-- codespell:ignore -->
      - "ARCH" → "Did you mean: Architecture Hub?"
      - If multiple close matches, ask user to choose
    - Never silently pick the wrong hub; confirm or ask for clarification.
