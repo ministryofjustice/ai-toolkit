@@ -1,0 +1,14 @@
+---
+name: technical-architecture-knowledge-catalogue
+version: 1.0.0
+description: Knowledge Catalogue Toolkit
+author: Technical Architecture
+targets:
+  - copilot
+  - claude
+  - codex
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+scripts: {}
