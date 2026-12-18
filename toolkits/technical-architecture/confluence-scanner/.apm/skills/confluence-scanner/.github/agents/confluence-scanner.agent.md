@@ -57,7 +57,9 @@ parent. Do not spawn other agents or scan unrelated spaces.
 
    c. **Fetch page bodies** – For each enumerated page ID, use `getConfluencePage`
    with a supported HTML or ADF body format to retrieve content for link extraction and
-   summarization. Process in bounded batches to respect rate limits.
+   summarization. Process in bounded batches to respect rate limits. Do not fetch
+   or analyse images or slides unless the user specifically requests them; note
+   these exclusions without prompting to expand the scope.
 
    d. **Extract links locally** – Pass fetched page bodies to `scan_state.py`
    (offline, no network). It extracts links and validates they are current

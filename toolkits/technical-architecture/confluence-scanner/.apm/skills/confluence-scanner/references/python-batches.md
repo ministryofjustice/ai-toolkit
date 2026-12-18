@@ -12,8 +12,9 @@ page enumeration a completed scan.
 ## Responsibilities
 
 - The agent owns source approval, authenticated reads, pagination semantics,
-  substantive summaries, interpretation of rendered/macros/diagrams, and the
-  scanner index/manifest/registry and external URL Markdown inventory.
+  in-scope summaries and macros, and the scanner index/manifest/registry and
+  external URL Markdown inventory. Images and slides are not fetched or
+  interpreted unless specifically requested by the user.
 - Python owns a durable current-page queue, cursor checks, deduplication,
   bounded selection, local summary writes, explicit errors, link provenance,
   conservative URL extraction/redaction, and machine-counted completion gates.
@@ -153,20 +154,26 @@ later record does not discard the earlier batch progress:
 ```
 
 `expected_summary_sha256` must match `next`; null means no prior summary.
-Supply safe source links and known limitations in the summary. Do not copy raw
-bodies, secrets or unnecessary personal data into it.
+Supply safe source links and known limitations in the summary. Record excluded
+images/slides in the summary or scan exclusions, not `gaps`; they do not make a
+default-scope record incomplete. If there is no readable in-scope text, state
+that explicitly and note the excluded visual content without describing it.
+Do not copy raw bodies, secrets or unnecessary personal data into it.
 
 The HTML/storage parser extracts hyperlinks, resource URLs and plain-text URLs.
 It is a conservative **aid**, not proof of complete extraction: short links,
-storage title links, macros, inaccessible visuals and malformed candidates need
-verification. Unknown same-site URLs are unresolved, not silently discarded.
+storage title links, in-scope macros and malformed candidates need verification.
+Do not fetch or analyse excluded visuals for verification. Unknown same-site
+URLs are unresolved, not silently discarded.
 Sensitive query values, including Confluence gadget `st` security tickets,
 are redacted; fragments (including gadget RPC tokens) are stripped. The helper does
 not preserve safe fragment variants or occurrence labels, so the agent must
 reconcile these from source evidence into `external-urls.md` before asserting
 full inventory completeness. Never set completeness flags true for a truncated
 body, outline, unexpanded dynamic section or unverified link set. Record all
-known gaps; these prevent a complete page status.
+known in-scope gaps; these prevent a complete page status. If the user
+specifically requests image or slide inspection, inaccessible requested content
+is an in-scope gap; a general scan request is not such permission.
 
 Use `fail` with an explicit safe error instead of fabricating a summary:
 
@@ -213,9 +220,13 @@ use the exact `unresolved-title:<title>` marker returned by the helper, resolvin
 it in its source page's context (never guess a title match). The actual marker
 also includes the storage space key and source-context fingerprint so identical
 titles on different base pages are not merged. Other dispositions
-are `archived`, `attachment`, `external`, `denied`, `unresolved`; only the first
-three are excluded from the eligible Confluence queue. `denied` and `unresolved`
-remain coverage blockers. Short-link identity changes require verified evidence.
+are `archived`, `attachment`, `external`, `excluded-visual`, `denied`,
+`unresolved`. For a known image or slide excluded from this scan, use
+`{"url": "...", "disposition": "excluded-visual", "visual_type": "image"}` (or
+`"slide"`); use source markup or metadata, not a visual fetch, to identify it.
+Record this exclusion in the inventory. Do not apply it to unknown candidates,
+or to material explicitly requested in scope. `denied` and `unresolved` remain
+coverage blockers. Short-link identity changes require verified evidence.
 Cross-site targets require separately approved authenticated access. Only after
 verifying an existing authorised connector for that site, initialise with
 `--linked-site https://other.example` (repeat per authorised site). The helper
@@ -237,10 +248,14 @@ each batch. Update `external-urls.md` with the checkpoint's per-page safe URL
 sets, preserving prior/unverified observations separately.
 
 Helper `complete: true` is a necessary queue gate, **not sufficient** to declare
-the scan complete: also verify rendered body coverage, current one-hop
+the scan complete: also verify in-scope rendered body coverage, current one-hop
 membership, full URL provenance/fragment/label extraction, summary quality,
 current index links, unresolved candidates and caller-contract counts. Exclude
-not-observed prior pages from current answers; never infer deletion.
+not-observed prior pages from current answers; never infer deletion. Report
+excluded visuals even when the remaining scope is complete.
+If a later user request adds images or slides, start a new scan with the changed
+scope and reread the requested material; do not treat prior exclusions or
+unchanged page versions as evidence that the visuals were inspected.
 
 On a real blocker, finalise partial/failed/interrupted honestly. On execution
 budget exhaustion, save all checkpoints and give the next pending IDs, current

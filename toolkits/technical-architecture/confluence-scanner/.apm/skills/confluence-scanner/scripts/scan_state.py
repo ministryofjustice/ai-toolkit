@@ -326,9 +326,16 @@ def resolve_link(state: dict, data: dict) -> None:
     require(bool(link["referrers"]), "Linked page needs base-page provenance.")
     if data["disposition"] != "current":
         require(
-            data["disposition"] in ("archived", "attachment", "external", "denied", "unresolved"),
+            data["disposition"] in (
+                "archived", "attachment", "external", "excluded-visual", "denied", "unresolved"
+            ),
             "Unknown link disposition.",
         )
+        if data["disposition"] == "excluded-visual":
+            require(data.get("visual_type") in ("image", "slide"), "Specify image or slide.")
+            link["visual_type"] = data["visual_type"]
+        else:
+            link.pop("visual_type", None)
         link.update(disposition=data["disposition"])
         if data["disposition"] == "external":
             link["kind"] = "external"
@@ -347,6 +354,7 @@ def resolve_link(state: dict, data: dict) -> None:
     if key not in state["pages"]:
         page.update(depth=1)
         state["pages"][key] = page
+    link.pop("visual_type", None)
     link.update(target=key, disposition="resolved")
 
 
@@ -485,7 +493,9 @@ def counts(state: dict) -> dict:
     unresolved = [
         link
         for link in active_links
-        if link["disposition"] not in ("resolved", "archived", "attachment", "external")
+        if link["disposition"] not in (
+            "resolved", "archived", "attachment", "external", "excluded-visual"
+        )
     ]
     result["unresolved_links"] = len(unresolved)
     result["discovery_complete"] = state["discovery_complete"]

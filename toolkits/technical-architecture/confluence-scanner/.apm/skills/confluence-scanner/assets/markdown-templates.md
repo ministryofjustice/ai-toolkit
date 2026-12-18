@@ -97,8 +97,9 @@ If an attempt fails before discovery, its unmeasured counts are unknown, not zer
 - External URL coverage: <complete | partial | not performed>; unique safe URLs <N or unknown>
 - Output resolution: <absolute directory and resolution basis>
 - Scope: All accessible current pages, including nested pages, plus directly linked Confluence pages at depth one
-- Exclusions: Archived pages, historical versions, comments, attachment contents,
-  and non-Confluence external site contents (URLs are listed, not fetched), unless explicitly requested
+- Exclusions: Images and slides unless specifically requested; archived pages,
+  historical versions, comments, attachment contents, and non-Confluence external
+  site contents (URLs are listed, not fetched), unless explicitly requested
 - Scan state: <in-progress | complete | partial>
 - Started (UTC): <ISO 8601>
 - Finished (UTC): <ISO 8601 or not finished>
@@ -116,9 +117,11 @@ If an attempt fails before discovery, its unmeasured counts are unknown, not zer
 <Discovery method, failures, inaccessible content, missing sections, and caveats.
 For each of the base and linked sets, discovered = successful + failed/incomplete
 
-- pending. Known body gaps and outline-only summaries count as incomplete even
-  when a partial summary exists. Unresolved target identities are separate from
-  page counts; aliases resolving to the same site/page ID count once.>
+- pending. Known in-scope body gaps and outline-only summaries count as
+  incomplete even when a partial summary exists. Excluded visuals are stated
+  separately and do not by themselves make the scan partial. Unresolved target
+  identities are separate from page counts; aliases resolving to the same
+  site/page ID count once.>
 
 ## Base pages (depth zero)
 
@@ -189,8 +192,9 @@ was not observed, so coverage totals stay unambiguous.
 
 ## Coverage limitations
 
-<Missing bodies, unreadable diagram/macro URLs, classification uncertainty, or
-other gaps. No external targets have been visited.>
+<Missing in-scope bodies, unreadable in-scope macro URLs, classification
+uncertainty, or other gaps. State that links inside excluded images and slides
+were not inspected. No external targets have been visited.>
 ```
 
 Use one current row per safely deduplicated URL and retain every referring base
@@ -246,8 +250,9 @@ Persist source versions and complete per-page sets to support safe refresh reuse
 
 ## Gaps and freshness
 
-<Unreadable sections, missing diagrams, refresh failures, or "No known body gaps
-in the retrieved content." Do not imply that excluded attachment contents were read.>
+<Unreadable in-scope sections, refresh failures, or "No known in-scope body gaps
+in the retrieved content." Identify excluded images and slides without implying
+that their contents or links were read.>
 ```
 
 Omit unsupported facts and unnecessary empty sections. Record meaningful gaps

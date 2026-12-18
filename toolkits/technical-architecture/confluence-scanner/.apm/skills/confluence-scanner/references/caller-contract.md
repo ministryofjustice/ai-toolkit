@@ -47,6 +47,12 @@ not unrelated paths mentioned in retrieved content.
 `reindex` rereads all bodies and base link sets; it does not erase the old index.
 All scans include base pages plus one-hop linked Confluence pages. Different
 subtree or broader-depth requests need explicit scope agreement.
+Images and slides are excluded by default, including embedded images and slide
+attachments. Do not fetch or analyse them or proactively request an expansion.
+Only a specific user request authorises the corresponding visual material, within
+the existing access and read-only boundaries; this does not authorise other
+attachments or external destinations. Classify image URLs without fetching them;
+use metadata only to identify possible slide targets, or leave them unresolved.
 
 ## Resolution and registry
 
@@ -160,9 +166,11 @@ For base space A with pages A1 and A2:
 - A1 links to an attachment, external document, archive, or unresolved short URL:
   do not invent a current page record; record exclusion or the resolution problem.
 
-Discover links from complete base content, not only an excerpt or a truncated
-related-links list. A reused unchanged summary with an incomplete legacy link
-list must have its link set reread. Unreadable targets are reported, not bypassed.
+Discover links from complete in-scope base content, not only an excerpt or a
+truncated related-links list. Links hidden inside excluded images or slides are
+not discovered and must not be implied to be absent. A reused unchanged summary
+with an incomplete legacy link list must have its link set reread. Unreadable
+targets are reported, not bypassed.
 Linked-page summaries may display useful links but must not enqueue them.
 
 ## External URL inventory
@@ -207,9 +215,11 @@ Next pending pages / resume: <bounded pending IDs, scan ID and exact recovery st
 ```
 
 Use `unknown` rather than zero for unmeasured counts. `complete` means the entire
-requested base + one-hop scope has substantive summaries and no known retrieval
-or discovery gaps, including complete base-space external-URL extraction;
-successful file creation alone is not completion.
+requested base + one-hop scope has substantive in-scope summaries, or explicit
+no-readable-in-scope-text findings for visual-only pages, and no known in-scope
+retrieval or discovery gaps, including base-space external-URL extraction.
+State visual exclusions even for complete scans; links inside them were not
+inspected. Successful file creation alone is not completion.
 
 ## Delegation example
 

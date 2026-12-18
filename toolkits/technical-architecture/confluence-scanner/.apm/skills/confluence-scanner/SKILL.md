@@ -63,7 +63,8 @@ documentation, body formats and errors.
   Children come from space enumeration, which keeps depth limits and coverage
   counts correct.
 - **Listing every page is discovery, not a scan.** Coverage is `complete` only
-  when every discovered page has a substantive summary.
+  when every discovered page has a substantive in-scope summary or an explicit
+  record that it contains no readable in-scope text.
 
 ## Caller contract and help
 
@@ -141,6 +142,18 @@ documentation, body formats and errors.
 - Archived pages, historical versions, comments, attachment contents, and
   non-Confluence external site contents remain excluded. External URLs are
   inventoried without fetching their destinations. Note exclusions in the index.
+- Images and slides, including embedded screenshots, image-based diagrams and
+  slide attachments, are excluded by default. Do not separately fetch, render,
+  OCR, inspect or analyse them, or ask to expand the scope merely because they
+  exist. Read normal page text and extract links exposed in the returned page
+  body as usual; never infer image or slide contents from their presence or
+  labels. Do not fetch an image URL while classifying links. If a candidate
+  might be a slide, use metadata only to identify its type where supported;
+  otherwise leave it unresolved rather than fetching its contents.
+- Inspect images or slides only when the user specifically requests the relevant
+  material, and only within that explicit scope and existing access and
+  read-only boundaries. A request for one does not authorise the other, other
+  attachments, external destinations, or a wider crawl.
 - Ask for clarification if the user requests a subtree rather than an entire
   space. Never describe a subtree index as a complete space scan.
 
@@ -273,9 +286,11 @@ documentation, body formats and errors.
   referenced from the current list; retain stale/unverified observations separately
   when a source cannot be reread, without presenting them as current.
 - Report extraction coverage, unique safe URL count, redactions, and unresolved
-  candidates. Missing bodies, unreadable macros/diagrams that may contain URLs,
-  truncated extraction, or unresolved classification make inventory coverage
-  `partial`. Never describe an unperformed inventory as empty or complete.
+  candidates. Missing in-scope bodies, unreadable in-scope macros, truncated
+  extraction, or unresolved classification make inventory coverage `partial`.
+  Excluded images and slides do not themselves make extraction partial, but
+  explain that URLs inside them were not inspected. Never describe an
+  unperformed inventory as empty or complete.
 
 ### 5. Read and summarise every discovered page
 
@@ -297,17 +312,21 @@ documentation, body formats and errors.
 - Include a concise, factual summary, important headings/topics, key facts,
   decisions, constraints, named systems, useful search terms, and links to
   related pages. Distinguish proposals from implemented behaviour.
-- Summarise only content actually retrieved. Identify unreadable macros,
-  embedded diagrams, inaccessible attachments, or truncated sections as gaps.
-  Do not invent their contents.
+- Summarise only in-scope content actually retrieved. Identify excluded images
+  and slides as exclusions, not as evidence or failed reads. Identify unreadable
+  in-scope macros, explicitly requested but inaccessible material, and truncated
+  sections as gaps. Do not invent their contents.
 - Record page version, source modified time, and retrieval time when available;
   write `unknown` for unavailable metadata rather than guessing.
 - A heading outline is not a full content summary: capture the main purpose and
   substantive facts in original prose. If only outline extraction is feasible,
   label summary quality `outline-only` and overall coverage `partial`.
-- For empty pages, record that the retrieved body is empty. For inaccessible or
-  failed pages, retain an inventory row with an explicit status and error reason.
-  A title-only record is not a successful summary.
+- For empty pages, record that the retrieved body is empty. If a page contains
+  only excluded images or slides, explicitly record that no readable in-scope
+  text was found and that the visual content was not inspected; do not infer its
+  contents. This is a valid scoped result, not a title-only summary. For
+  inaccessible or failed pages, retain an inventory row with an explicit status
+  and error reason. A title-only record is not a successful summary.
 - Respect rate limits and tool retry guidance. Retry transient errors a bounded
   number of times, then record the failure and continue. Authentication expiry
   requires user action, not repeated unauthenticated requests.
@@ -331,10 +350,12 @@ documentation, body formats and errors.
   separately until their identities can be resolved; do not count aliases as pages.
   List content/link-discovery limitations and summary-quality gaps.
 - Set final scan state to `complete` only when discovery is exhausted and every
-  discovered base and linked page has a substantive summary without known body
-  gaps, all base link sets are complete, and no eligible target remains unresolved
-  or unprocessed, and external-URL extraction is complete for the base set.
-  Otherwise use `partial` and explain outstanding work.
+  discovered base and linked page has a substantive in-scope summary or an
+  explicit no-readable-in-scope-text finding, without known in-scope body gaps;
+  all in-scope base link sets and external-URL extraction are complete; and no
+  eligible target remains unresolved or unprocessed. State the visual exclusions
+  prominently: complete does not mean images, slides, or links inside them were
+  inspected. Otherwise use `partial` and explain outstanding work.
 - Finalize the same manifest event with finish time, duration when calculable,
   counts for both sets, unresolved-link count, external-URL count/coverage,
   summary quality, outcome, and errors.

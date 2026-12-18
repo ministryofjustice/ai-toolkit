@@ -138,6 +138,35 @@ class ScannerTests(unittest.TestCase):
         self.record()
         self.assertTrue(scanner.counts(self.state)["complete"])
 
+    def test_visual_only_page_records_default_scope_exclusion(self):
+        self.discover()
+        self.record(
+            body='<img src="https://cdn.example/slide.png">',
+            summary="No readable in-scope text; the embedded image was not inspected.",
+        )
+        self.assertTrue(scanner.counts(self.state)["complete"])
+        summary = (self.output / "pages/1.md").read_text()
+        self.assertIn("embedded image was not inspected", summary)
+
+    def test_excluded_visual_link_does_not_block_completion(self):
+        self.discover()
+        url = SITE + "/wiki/aa-avatar/example"
+        slide = SITE + "/wiki/slide/example"
+        self.record(body=f'<img src="{url}"><a href="{slide}">Slide</a>')
+        self.assertEqual(scanner.counts(self.state)["unresolved_links"], 2)
+        with self.assertRaises(scanner.ScanError):
+            scanner.resolve_link(self.state, {"url": url, "disposition": "excluded-visual"})
+        scanner.resolve_link(
+            self.state, {"url": url, "disposition": "excluded-visual", "visual_type": "image"}
+        )
+        self.assertEqual(scanner.counts(self.state)["unresolved_links"], 1)
+        scanner.resolve_link(
+            self.state, {"url": slide, "disposition": "excluded-visual", "visual_type": "slide"}
+        )
+        self.assertEqual(scanner.counts(self.state)["unresolved_links"], 0)
+        self.assertTrue(scanner.counts(self.state)["complete"])
+        self.assertEqual(scanner.select(self.store, self.state, 10, False)["links"], [])
+
     def test_batch_selection_does_not_repeat_completed_pages(self):
         self.discover([metadata(str(i)) for i in range(1, 26)])
         for expected_size in (10, 10, 5):

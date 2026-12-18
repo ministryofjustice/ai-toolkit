@@ -190,9 +190,13 @@ This is **one hop only**: linked pages' outgoing links and children are not
 crawled. Shared targets are indexed once with all referring base pages recorded.
 Archived pages, historical versions, comments, attachment contents, and external
 non-Confluence site contents are excluded (their URLs are still inventoried).
-A complete scan requires substantive summaries, complete base-link and external-
-URL extraction, and no known retrieval gaps in the base or one-hop
-sets. Restricted targets and unresolved links are reported rather than hidden.
+Images and slides are not fetched or analysed unless the user specifically
+requests them; the scanner does not ask to expand scope just because they exist.
+Page text and links exposed in page bodies are still processed. A complete scan
+means the approved scope is complete: visual-only pages get an explicit
+no-readable-text finding, and excluded visuals and their undiscovered links
+remain visible limitations. In-scope retrieval gaps, restricted targets and
+unresolved links are reported rather than hidden.
 
 ## Extend later
 
