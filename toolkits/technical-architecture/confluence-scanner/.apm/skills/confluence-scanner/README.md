@@ -83,7 +83,7 @@ With [Agent Package Manager (APM)](https://microsoft.github.io/apm/), for
 Copilot, Claude Code and Codex at user scope, once this toolkit is merged:
 
 ```bash
-apm install -g ministryofjustice/ai-toolkit/toolkits/hmpps-technical-architecture/architecture/confluence-scanner#main --target copilot,claude,codex
+apm install -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/confluence-scanner#main --target copilot,claude,codex
 ```
 
 Or copy the folder into your assistant's user skills folder, as described in

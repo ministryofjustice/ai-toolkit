@@ -42,10 +42,10 @@
       "source": "./toolkits/legal-aid-agency/software-development/java"
     },
     {
-      "name": "hmpps-technical-architecture-confluence-scanner",
-      "description": "HMPPS Technical Architecture Confluence Scanner Copilot skill",
+      "name": "technical-architecture-confluence-scanner",
+      "description": "Skill to scan and index Confluence spaces into a resumable local knowledge store (Python)",
       "version": "1.0.0",
-      "source": "./toolkits/hmpps-technical-architecture/architecture/confluence-scanner"
+      "source": "./toolkits/technical-architecture/confluence-scanner"
     }
   ]
 }
