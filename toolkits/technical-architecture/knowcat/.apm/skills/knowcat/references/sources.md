@@ -177,13 +177,13 @@ An approved Microsoft Graph-backed read-only integration is a candidate, not an
 assumption. Verify each capability separately. Delegated read permissions can
 still expose broad data; apply narrow registered scope in queries.
 
-| Surface | Required scope/capability checks |
-| --- | --- |
-| Teams messages | Specific team/channel/chat and time window; correct message-read permissions; access to replies |
+| Surface                    | Required scope/capability checks                                                                                            |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Teams messages             | Specific team/channel/chat and time window; correct message-read permissions; access to replies                             |
 | Teams meetings/transcripts | Selected meeting identity and access policy; transcript availability and supported meeting type; transcript-read permission |
-| Teams posted files | Resolve the actual SharePoint/OneDrive file identity and permissions; no automatic bulk attachment reads |
-| Outlook | Selected mailbox/folder/calendar and time window; body access versus metadata capability; no mark-read or calendar changes |
-| SharePoint | Selected tenant/site/library/folders/files; site-limited access where supported; version and pagination coverage |
+| Teams posted files         | Resolve the actual SharePoint/OneDrive file identity and permissions; no automatic bulk attachment reads                    |
+| Outlook                    | Selected mailbox/folder/calendar and time window; body access versus metadata capability; no mark-read or calendar changes  |
+| SharePoint                 | Selected tenant/site/library/folders/files; site-limited access where supported; version and pagination coverage            |
 
 Graph's `OnlineMeetingTranscript.Read.All` and `Mail.Read` are examples of read
 permissions, not a recommended blanket grant. Verify endpoint-specific

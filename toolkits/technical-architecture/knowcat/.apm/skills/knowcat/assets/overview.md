@@ -16,7 +16,7 @@ citations to local records and primary sources.
 ## Decisions and rationale
 
 | Decision | State | Rationale | Evidence and date |
-| --- | --- | --- | --- |
+| -------- | ----- | --------- | ----------------- |
 
 ## Workload context
 

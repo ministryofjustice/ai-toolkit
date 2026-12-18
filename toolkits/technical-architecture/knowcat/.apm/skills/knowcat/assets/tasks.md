@@ -5,7 +5,7 @@ Never infer owner, deadline, priority or completion without evidence.
 Use `unknown` for missing values and `none recorded` for absent dependencies.
 
 | Task ID | Action | Status | Owner | Due | User priority | Dependencies / blockers | Evidence |
-| --- | --- | --- | --- | --- | --- | --- | --- |
+| ------- | ------ | ------ | ----- | --- | ------------- | ----------------------- | -------- |
 
 Suggested statuses: open, in progress, blocked, done, cancelled.
 Preserve user terminology when maintaining an existing register.

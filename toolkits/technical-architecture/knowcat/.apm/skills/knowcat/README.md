@@ -65,15 +65,15 @@ your hubs) and offers to save it.
 
 ## What it does
 
-| Command | What happens |
-| --- | --- |
-| `/knowcat help` | Shows the commands. Reads and writes nothing. |
-| `/knowcat setup` | Checks Python, your knowledge root, registries and connectors, and says how to fix anything missing |
-| `/knowcat learn <hub>` | Creates a new hub for a topic. You choose the exact sources and scope; nothing is read until you approve the plan. |
-| `/knowcat refresh [hub] [source]` | Updates a hub from one registered source: `confluence`, `jira`, `slack`, `teams`, `outlook`, `sharepoint`, `github`, `aws` or `apple-notes` |
-| `/knowcat session [hub]` | Saves this conversation's findings, decisions, open questions and actions to the hub |
-| `/knowcat explain [hub] [topic]` | Explains a topic from the hub, with citations and evidence dates, for the audience you choose |
-| `/knowcat list <hub> links` or `repos` | Lists every link or repository URL recorded in the hub |
+| Command                                | What happens                                                                                                                                |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/knowcat help`                        | Shows the commands. Reads and writes nothing.                                                                                               |
+| `/knowcat setup`                       | Checks Python, your knowledge root, registries and connectors, and says how to fix anything missing                                         |
+| `/knowcat learn <hub>`                 | Creates a new hub for a topic. You choose the exact sources and scope; nothing is read until you approve the plan.                          |
+| `/knowcat refresh [hub] [source]`      | Updates a hub from one registered source: `confluence`, `jira`, `slack`, `teams`, `outlook`, `sharepoint`, `github`, `aws` or `apple-notes` |
+| `/knowcat session [hub]`               | Saves this conversation's findings, decisions, open questions and actions to the hub                                                        |
+| `/knowcat explain [hub] [topic]`       | Explains a topic from the hub, with citations and evidence dates, for the audience you choose                                               |
+| `/knowcat list <hub> links` or `repos` | Lists every link or repository URL recorded in the hub                                                                                      |
 
 Plain requests work too, such as "save this session to the Data Platform hub"
 or "brief my director on the NOMIS retirement risks".
@@ -147,26 +147,43 @@ Check it in Copilot CLI with `/skills list`. Remove it with
 
 Copy the `knowcat` folder into your assistant's user skill folder:
 
-| Assistant | Folder |
-| --- | --- |
+| Assistant                                   | Folder                                                      |
+| ------------------------------------------- | ----------------------------------------------------------- |
 | GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/knowcat/` or `~/.agents/skills/knowcat/` |
-| Claude Code | `~/.claude/skills/knowcat/` |
-| Codex | `~/.agents/skills/knowcat/` |
+| Claude Code                                 | `~/.claude/skills/knowcat/`                                 |
+| Codex                                       | `~/.agents/skills/knowcat/`                                 |
 
 ## Dependencies
 
 Only Python is required. Everything else depends on which sources you want to
 read.
 
-| Dependency | Required? | Why | Install | Check |
-| --- | --- | --- | --- | --- |
-| Python 3.9 or later | Required | Runs the bundled scripts (standard library only) | [python.org/downloads](https://www.python.org/downloads/) | `python3 --version` |
-| [confluence-scanner](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/confluence-scanner) | Optional | Scans Confluence spaces and builds an index of each | Install alongside, the same way | `/skills list` shows `confluence-scanner` |
-| Atlassian Rovo MCP server | Optional, for Confluence and Jira | Read access to Confluence and Jira | [Getting started with the Atlassian Rovo MCP server](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/) | Your assistant lists the Atlassian tools |
-| [mojrepos](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/mojrepos) | Optional | GitHub discovery, categorisation and inventory history | Install alongside, the same way | `/skills list` shows `mojrepos` |
-| GitHub CLI (`gh`) or GitHub MCP server | Optional, for GitHub without mojrepos | Read-only reads of the repositories you approve | [cli.github.com](https://cli.github.com/) or [github/github-mcp-server](https://github.com/github/github-mcp-server) | `gh auth status` |
-| Other connectors (Slack, Microsoft 365, AWS) | Optional | Only for those sources | Use your organisation's approved connectors; `/knowcat setup` reports what's available | `/knowcat setup` |
-| APM | Optional | Easiest way to install and update | [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/) | `apm --version` |
+- **Python 3.9 or later (required):** runs the bundled scripts (standard
+  library only). Install from [python.org](https://www.python.org/downloads/)
+  and check with `python3 --version`.
+- **[confluence-scanner](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/confluence-scanner)
+  (optional):** scans Confluence spaces and builds an index of each. Install it
+  alongside knowcat the same way and check that `/skills list` shows
+  `confluence-scanner`.
+- **Atlassian Rovo MCP server (optional, for Confluence and Jira):** read access
+  to Confluence and Jira. See
+  [Getting started with the Atlassian Rovo MCP server](https://support.atlassian.com/atlassian-rovo-mcp-server/docs/getting-started-with-the-atlassian-remote-mcp-server/)
+  and check that your assistant lists the Atlassian tools.
+- **[mojrepos](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/mojrepos)
+  (optional):** GitHub discovery, categorisation and inventory history. Install
+  it alongside knowcat the same way and check that `/skills list` shows
+  `mojrepos`.
+- **GitHub CLI `gh` or GitHub MCP server (optional, for GitHub without
+  mojrepos):** read-only reads of the repositories you approve. Install from
+  [cli.github.com](https://cli.github.com/) or
+  [github/github-mcp-server](https://github.com/github/github-mcp-server) and
+  check with `gh auth status`.
+- **Other connectors such as Slack, Microsoft 365 and AWS (optional):** only
+  needed for those sources. Use your organisation's approved connectors;
+  `/knowcat setup` reports what's available.
+- **APM (optional):** the easiest way to install and update. Follow the
+  [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/)
+  and check with `apm --version`.
 
 knowcat never installs connectors or asks for credentials. You set them up and
 sign in yourself. If a connector is missing, knowcat can work from an export you
@@ -191,11 +208,11 @@ mojrepos and confluence-scanner use the same setting, so you only set it once.
 
 ## Using it with or without the other skills
 
-| Installed | What you get |
-| --- | --- |
-| knowcat only | All commands. For GitHub, knowcat reads only the repositories you approve, at metadata and root README depth, and records them without categories. For Confluence, it uses an Atlassian connector directly or an export. |
-| knowcat and mojrepos | mojrepos collects and categorises GitHub evidence; knowcat is the only writer. A hub mojrepos created on its own (its standalone store) is adopted as it is. |
-| knowcat and confluence-scanner | The scanner builds a resumable index of a Confluence space inside the hub. |
+| Installed                      | What you get                                                                                                                                                                                                             |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| knowcat only                   | All commands. For GitHub, knowcat reads only the repositories you approve, at metadata and root README depth, and records them without categories. For Confluence, it uses an Atlassian connector directly or an export. |
+| knowcat and mojrepos           | mojrepos collects and categorises GitHub evidence; knowcat is the only writer. A hub mojrepos created on its own (its standalone store) is adopted as it is.                                                             |
+| knowcat and confluence-scanner | The scanner builds a resumable index of a Confluence space inside the hub.                                                                                                                                               |
 
 ```mermaid
 sequenceDiagram
@@ -225,13 +242,13 @@ differ.
 
 ## Supported assistants
 
-| Assistant | Support |
-| --- | --- |
-| GitHub Copilot CLI | Targeted; verify local scripts and source connectors |
-| GitHub Copilot in Visual Studio Code (agent mode) | Targeted; verify local scripts and source connectors |
-| Claude Code | Targeted; verify local scripts and source connectors |
-| Codex CLI and IDE extension | Targeted; verify local scripts and source connectors |
-| Claude.ai, ChatGPT, Copilot cloud agent | Not supported: they can't read or write your local knowledge root |
+| Assistant                                         | Support                                                           |
+| ------------------------------------------------- | ----------------------------------------------------------------- |
+| GitHub Copilot CLI                                | Targeted; verify local scripts and source connectors              |
+| GitHub Copilot in Visual Studio Code (agent mode) | Targeted; verify local scripts and source connectors              |
+| Claude Code                                       | Targeted; verify local scripts and source connectors              |
+| Codex CLI and IDE extension                       | Targeted; verify local scripts and source connectors              |
+| Claude.ai, ChatGPT, Copilot cloud agent           | Not supported: they can't read or write your local knowledge root |
 
 ## Safety and data handling
 
@@ -250,25 +267,25 @@ differ.
 
 ## Troubleshooting
 
-| Message or symptom | Fix |
-| --- | --- |
-| `knowledge root not configured` | Set `KNOWLEDGE_HUB_ROOT` or the config file (see [Configuration](#configuration)), or tell knowcat the path |
-| "Did you mean …?" for a hub name | knowcat found a close match in `hubs.md`; confirm it or give the exact name |
-| A source shows `unauthenticated`, `denied` or `unavailable` | Sign in or set up the connector yourself, then try again; knowcat won't work around a denied read |
-| `validate_hub.py` reports a problem | Fix the reported table or link, then run `/knowcat setup` or the validator again |
-| "Contract versions differ" | Update knowcat and mojrepos to the same release |
+| Message or symptom                                          | Fix                                                                                                         |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `knowledge root not configured`                             | Set `KNOWLEDGE_HUB_ROOT` or the config file (see [Configuration](#configuration)), or tell knowcat the path |
+| "Did you mean …?" for a hub name                            | knowcat found a close match in `hubs.md`; confirm it or give the exact name                                 |
+| A source shows `unauthenticated`, `denied` or `unavailable` | Sign in or set up the connector yourself, then try again; knowcat won't work around a denied read           |
+| `validate_hub.py` reports a problem                         | Fix the reported table or link, then run `/knowcat setup` or the validator again                            |
+| "Contract versions differ"                                  | Update knowcat and mojrepos to the same release                                                             |
 
 ## Files
 
-| Path | Contents |
-| --- | --- |
-| `SKILL.md` | Instructions the assistant follows |
-| `references/hub-layout.md` | Hub structure, records and migration rules |
-| `references/sources.md` | Read-only source integrations and connector research |
-| `references/handoff-contract.md` | Shared contract with mojrepos (identical in both skills) |
-| `assets/` | Templates for the hub index, overview, tasks and session capture |
-| `scripts/` | Python scripts for hub resolution, status, listing, table updates, validation, setup checks and the GitHub refresh writer; run any with `--help` |
-| `docs/diagrams/` | Mermaid sources (`*.mmd`) for the diagrams in this README |
+| Path                             | Contents                                                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `SKILL.md`                       | Instructions the assistant follows                                                                                                               |
+| `references/hub-layout.md`       | Hub structure, records and migration rules                                                                                                       |
+| `references/sources.md`          | Read-only source integrations and connector research                                                                                             |
+| `references/handoff-contract.md` | Shared contract with mojrepos (identical in both skills)                                                                                         |
+| `assets/`                        | Templates for the hub index, overview, tasks and session capture                                                                                 |
+| `scripts/`                       | Python scripts for hub resolution, status, listing, table updates, validation, setup checks and the GitHub refresh writer; run any with `--help` |
+| `docs/diagrams/`                 | Mermaid sources (`*.mmd`) for the diagrams in this README                                                                                        |
 
 ## Contributing
 

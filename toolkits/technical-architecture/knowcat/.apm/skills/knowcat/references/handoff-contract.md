@@ -31,10 +31,10 @@ partner, read its copy of this file and confirm the contract version matches.
 
 ## Roles
 
-| Skill | Role |
-| --- | --- |
+| Skill    | Role                                                                                                                          |
+| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | mojrepos | Collects, classifies and orchestrates GitHub repository evidence. Never writes to a knowledge hub while knowcat is available. |
-| knowcat | The only writer to a knowledge hub. Resolves the hub, checks approval and containment, persists records and navigation. |
+| knowcat  | The only writer to a knowledge hub. Resolves the hub, checks approval and containment, persists records and navigation.       |
 
 Both skills run as stages in the current assistant session. Do not start a
 subagent only to switch skills, except for the background listing refresh
@@ -92,8 +92,8 @@ approval means ask, or record a blocked or partial result.
 
 ## When the partner is not available
 
-| Situation | mojrepos | knowcat |
-| --- | --- | --- |
-| knowcat missing | Uses its own standalone store, as described in its `SKILL.md` | Not applicable |
-| mojrepos missing | Not applicable | Reads only the exact approved repositories at metadata and root README depth with read-only GitHub tools, records them without mojrepos categories, and suggests installing mojrepos |
-| Contract versions differ | Report both versions; do not hand off | Report both versions; do not accept the packet |
+| Situation                | mojrepos                                                      | knowcat                                                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| knowcat missing          | Uses its own standalone store, as described in its `SKILL.md` | Not applicable                                                                                                                                                                       |
+| mojrepos missing         | Not applicable                                                | Reads only the exact approved repositories at metadata and root README depth with read-only GitHub tools, records them without mojrepos categories, and suggests installing mojrepos |
+| Contract versions differ | Report both versions; do not hand off                         | Report both versions; do not accept the packet                                                                                                                                       |

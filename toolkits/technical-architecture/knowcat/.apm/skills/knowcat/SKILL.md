@@ -46,15 +46,15 @@ status checks in `setup_status.py`. Each accepts `--knowledge-root`, and
 `HUB` can be a hub ID, name, alias or directory. Full usage is in each
 docstring (`--help`).
 
-| Script | Use for |
-| --- | --- |
-| `resolve_hub.py QUERY` / `--list` | Hub resolution and fuzzy "did you mean" suggestions (exit 3 means ask the user) |
-| `hub_status.py HUB [--max-age-days N]` | Registrations, last successful reads and ages, open tasks, sessions |
-| `list_hub_resources.py HUB links` or `repos` | `/knowcat list`; one URL per line |
-| `upsert_table_row.py --hub HUB --file F --section S --key-col C --row JSON --expect-sha SHA` | Any table row change in a hub file, or `--registry hubs` for `hubs.md` |
-| `validate_hub.py HUB [--files ...]` | Check tables and links before reporting a save |
-| `setup_status.py` | `/knowcat setup` checklist |
-| `write_github_refresh.py` | Writer-only persistence of a mojrepos listing refresh; stops if hub files changed since collection |
+| Script                                                                                       | Use for                                                                                            |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `resolve_hub.py QUERY` / `--list`                                                            | Hub resolution and fuzzy "did you mean" suggestions (exit 3 means ask the user)                    |
+| `hub_status.py HUB [--max-age-days N]`                                                       | Registrations, last successful reads and ages, open tasks, sessions                                |
+| `list_hub_resources.py HUB links` or `repos`                                                 | `/knowcat list`; one URL per line                                                                  |
+| `upsert_table_row.py --hub HUB --file F --section S --key-col C --row JSON --expect-sha SHA` | Any table row change in a hub file, or `--registry hubs` for `hubs.md`                             |
+| `validate_hub.py HUB [--files ...]`                                                          | Check tables and links before reporting a save                                                     |
+| `setup_status.py`                                                                            | `/knowcat setup` checklist                                                                         |
+| `write_github_refresh.py`                                                                    | Writer-only persistence of a mojrepos listing refresh; stops if hub files changed since collection |
 
 `hubkit.py` is the shared module; don't run it directly.
 
@@ -116,6 +116,7 @@ docstring (`--help`).
 ## What is a Knowledge Hub?
 
 A **knowledge hub** is a local, offline-capable directory containing:
+
 - Organized Markdown summaries from Confluence, Jira, GitHub, and other sources
 - Navigation index and overview documents
 - Work items, decisions, and session notes
@@ -164,9 +165,9 @@ Examples:
    - Match explicit hub names case-insensitively; quoted multiword values stay together.
    - If hub name doesn't exactly match but is close (typo, abbreviation), offer
      correction or list similar hubs:
-     * "Pltform" → "Did you mean: Platform Hub?"
-     * "ARCH" → "Did you mean: Architecture Hub?"
-     * If multiple close matches, ask user to choose
+     - "Pltform" → "Did you mean: Platform Hub?"
+     - "ARCH" → "Did you mean: Architecture Hub?"
+     - If multiple close matches, ask user to choose
    - Never silently pick the wrong hub; confirm or ask for clarification.
    - For unquoted values prefer an exact registered multiword hub match; ask if
      multiple parses remain.
@@ -218,6 +219,7 @@ Examples:
    - Import from local GitHub content or links the user supplies
    - When using mojrepos, request collector-only evidence with exact scope as
      set out in [references/handoff-contract.md](./references/handoff-contract.md).
+
 4. For Confluence or Jira sources, use confluence-scanner's access route:
    the Atlassian Rovo MCP server, then any other Atlassian MCP or connector,
    then the browser. It offers Rovo setup on a first run, with macOS and
