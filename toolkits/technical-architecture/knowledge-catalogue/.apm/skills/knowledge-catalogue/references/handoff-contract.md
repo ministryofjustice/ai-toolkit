@@ -29,7 +29,9 @@ it is still unclear, ask the user.
 
 Use the folder where you found the partner's `SKILL.md` as
 `<partner-skill-dir>` when you need its bundled scripts. Before relying on the
-partner, read its copy of this file and confirm the contract version matches.
+partner, confirm the contract version: mojrepos compares this file's version
+with the one it supports, and knowledge-catalogue checks the version stated in
+the "knowledge-catalogue handoff" section of mojrepos's `SKILL.md`.
 
 ## Roles
 

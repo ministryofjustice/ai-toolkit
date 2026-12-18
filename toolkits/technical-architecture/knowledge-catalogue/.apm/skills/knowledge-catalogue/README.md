@@ -158,9 +158,9 @@ Copy the `knowledge-catalogue` folder into your assistant's user skill folder:
 Only Python is required. Everything else depends on which sources you want to
 read.
 
-- **Python 3.9 or later (required):** runs the bundled scripts (standard
-  library only). Install from [python.org](https://www.python.org/downloads/)
-  and check with `python3 --version`.
+- **Python 3.9 or later (required):** the hub scripts use only the standard
+  library. Get it from [python.org](https://www.python.org/downloads/); run
+  `python3 --version` to confirm.
 - **[confluence-scanner](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/confluence-scanner)
   (optional):** scans Confluence spaces and builds an index of each. Install it
   alongside knowledge-catalogue the same way and check that `/skills list` shows
@@ -181,9 +181,10 @@ read.
 - **Other connectors such as Slack, Microsoft 365 and AWS (optional):** only
   needed for those sources. Use your organisation's approved connectors;
   `/knowledge-catalogue setup` reports what's available.
-- **APM (optional):** the easiest way to install and update. Follow the
-  [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/)
-  and check with `apm --version`.
+- **APM (optional):** lets you install and update knowledge-catalogue with one
+  command. See the
+  [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/);
+  run `apm --version` to confirm.
 
 knowledge-catalogue never installs connectors or asks for credentials. You set them up and
 sign in yourself. If a connector is missing, knowledge-catalogue can work from an export you
@@ -191,20 +192,13 @@ provide.
 
 ## Configuration
 
-knowledge-catalogue finds your knowledge root in this order:
-
-1. a path you give it in the conversation
-1. the `KNOWLEDGE_HUB_ROOT` environment variable
-1. `knowledge_root` in `${XDG_CONFIG_HOME:-~/.config}/knowledge-hubs/config.json`
-
-```json
-{
-  "knowledge_root": "/Users/you/Documents/knowledge"
-}
-```
-
-If none is set, it asks you and offers to save the answer. It never guesses.
-mojrepos and confluence-scanner use the same setting, so you only set it once.
+knowledge-catalogue uses the first knowledge root it finds: a path you give
+it in the conversation, then the `KNOWLEDGE_HUB_ROOT` environment variable,
+then the `knowledge_root` value in
+`${XDG_CONFIG_HOME:-~/.config}/knowledge-hubs/config.json`. When nothing is
+set, it asks and offers to save your answer to that file; it never guesses.
+mojrepos and confluence-scanner read the same setting, so you only set it
+once.
 
 ## Using it with or without the other skills
 
