@@ -128,11 +128,11 @@ selection depend on the host's settings.
 
 Copy the `mojrepos` folder into your assistant's user skill folder:
 
-| Assistant                                   | Folder                                                                              |
-| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Assistant                                   | Folder                                                        |
+| ------------------------------------------- | ------------------------------------------------------------- |
 | GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/mojrepos/` or `~/.agents/skills/mojrepos/` |
-| Claude Code                                 | `~/.claude/skills/mojrepos/`                                             |
-| Codex                                       | `~/.agents/skills/mojrepos/`                                             |
+| Claude Code                                 | `~/.claude/skills/mojrepos/`                                  |
+| Codex                                       | `~/.agents/skills/mojrepos/`                                  |
 
 ## Dependencies
 
