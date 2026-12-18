@@ -92,8 +92,10 @@ approval means ask, or record a blocked or partial result.
 
 ## When the partner is not available
 
-| Situation                | mojrepos                                                      | knowcat                                                                                                                                                                              |
-| ------------------------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| knowcat missing          | Uses its own standalone store, as described in its `SKILL.md` | Not applicable                                                                                                                                                                       |
-| mojrepos missing         | Not applicable                                                | Reads only the exact approved repositories at metadata and root README depth with read-only GitHub tools, records them without mojrepos categories, and suggests installing mojrepos |
-| Contract versions differ | Report both versions; do not hand off                         | Report both versions; do not accept the packet                                                                                                                                       |
+- **knowcat missing:** mojrepos uses its own standalone store, as described in
+  its `SKILL.md`.
+- **mojrepos missing:** knowcat reads only the exact approved repositories at
+  metadata and root README depth with read-only GitHub tools, records them
+  without mojrepos categories, and suggests installing mojrepos.
+- **Contract versions differ:** mojrepos reports both versions and does not hand
+  off; knowcat reports both versions and does not accept the packet.

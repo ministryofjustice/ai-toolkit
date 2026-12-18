@@ -46,15 +46,20 @@ status checks in `setup_status.py`. Each accepts `--knowledge-root`, and
 `HUB` can be a hub ID, name, alias or directory. Full usage is in each
 docstring (`--help`).
 
-| Script                                                                                       | Use for                                                                                            |
-| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `resolve_hub.py QUERY` / `--list`                                                            | Hub resolution and fuzzy "did you mean" suggestions (exit 3 means ask the user)                    |
-| `hub_status.py HUB [--max-age-days N]`                                                       | Registrations, last successful reads and ages, open tasks, sessions                                |
-| `list_hub_resources.py HUB links` or `repos`                                                 | `/knowcat list`; one URL per line                                                                  |
-| `upsert_table_row.py --hub HUB --file F --section S --key-col C --row JSON --expect-sha SHA` | Any table row change in a hub file, or `--registry hubs` for `hubs.md`                             |
-| `validate_hub.py HUB [--files ...]`                                                          | Check tables and links before reporting a save                                                     |
-| `setup_status.py`                                                                            | `/knowcat setup` checklist                                                                         |
-| `write_github_refresh.py`                                                                    | Writer-only persistence of a mojrepos listing refresh; stops if hub files changed since collection |
+- **`resolve_hub.py QUERY` / `--list`:** Hub resolution and fuzzy "did you mean"
+  suggestions (exit 3 means ask the user)
+- **`hub_status.py HUB [--max-age-days N]`:** Registrations, last successful
+  reads and ages, open tasks, sessions
+- **`list_hub_resources.py HUB links` or `repos`:** `/knowcat list`; one URL per
+  line
+- **`upsert_table_row.py --hub HUB --file F --section S --key-col C --row JSON
+--expect-sha SHA`:** Any table row change in a hub file, or `--registry hubs`
+  for `hubs.md`
+- **`validate_hub.py HUB [--files ...]`:** Check tables and links before
+  reporting a save
+- **`setup_status.py`:** `/knowcat setup` checklist
+- **`write_github_refresh.py`:** Writer-only persistence of a mojrepos listing
+  refresh; stops if hub files changed since collection
 
 `hubkit.py` is the shared module; don't run it directly.
 

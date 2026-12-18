@@ -208,11 +208,15 @@ mojrepos and confluence-scanner use the same setting, so you only set it once.
 
 ## Using it with or without the other skills
 
-| Installed                      | What you get                                                                                                                                                                                                             |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| knowcat only                   | All commands. For GitHub, knowcat reads only the repositories you approve, at metadata and root README depth, and records them without categories. For Confluence, it uses an Atlassian connector directly or an export. |
-| knowcat and mojrepos           | mojrepos collects and categorises GitHub evidence; knowcat is the only writer. A hub mojrepos created on its own (its standalone store) is adopted as it is.                                                             |
-| knowcat and confluence-scanner | The scanner builds a resumable index of a Confluence space inside the hub.                                                                                                                                               |
+- **knowcat only:** All commands. For GitHub, knowcat reads only the
+  repositories you approve, at metadata and root README depth, and records them
+  without categories. For Confluence, it uses an Atlassian connector directly or
+  an export.
+- **knowcat and mojrepos:** mojrepos collects and categorises GitHub evidence;
+  knowcat is the only writer. A hub mojrepos created on its own (its standalone
+  store) is adopted as it is.
+- **knowcat and confluence-scanner:** The scanner builds a resumable index of a
+  Confluence space inside the hub.
 
 ```mermaid
 sequenceDiagram
@@ -242,13 +246,14 @@ differ.
 
 ## Supported assistants
 
-| Assistant                                         | Support                                                           |
-| ------------------------------------------------- | ----------------------------------------------------------------- |
-| GitHub Copilot CLI                                | Targeted; verify local scripts and source connectors              |
-| GitHub Copilot in Visual Studio Code (agent mode) | Targeted; verify local scripts and source connectors              |
-| Claude Code                                       | Targeted; verify local scripts and source connectors              |
-| Codex CLI and IDE extension                       | Targeted; verify local scripts and source connectors              |
-| Claude.ai, ChatGPT, Copilot cloud agent           | Not supported: they can't read or write your local knowledge root |
+- **GitHub Copilot CLI:** Targeted; verify local scripts and source connectors
+- **GitHub Copilot in Visual Studio Code (agent mode):** Targeted; verify local
+  scripts and source connectors
+- **Claude Code:** Targeted; verify local scripts and source connectors
+- **Codex CLI and IDE extension:** Targeted; verify local scripts and source
+  connectors
+- **Claude.ai, ChatGPT, Copilot cloud agent:** Not supported: they can't read or
+  write your local knowledge root
 
 ## Safety and data handling
 
@@ -267,25 +272,31 @@ differ.
 
 ## Troubleshooting
 
-| Message or symptom                                          | Fix                                                                                                         |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `knowledge root not configured`                             | Set `KNOWLEDGE_HUB_ROOT` or the config file (see [Configuration](#configuration)), or tell knowcat the path |
-| "Did you mean …?" for a hub name                            | knowcat found a close match in `hubs.md`; confirm it or give the exact name                                 |
-| A source shows `unauthenticated`, `denied` or `unavailable` | Sign in or set up the connector yourself, then try again; knowcat won't work around a denied read           |
-| `validate_hub.py` reports a problem                         | Fix the reported table or link, then run `/knowcat setup` or the validator again                            |
-| "Contract versions differ"                                  | Update knowcat and mojrepos to the same release                                                             |
+- **`knowledge root not configured`:** Set `KNOWLEDGE_HUB_ROOT` or the config
+  file (see [Configuration](#configuration)), or tell knowcat the path
+- **"Did you mean …?" for a hub name:** knowcat found a close match in
+  `hubs.md`; confirm it or give the exact name
+- **A source shows `unauthenticated`, `denied` or `unavailable`:** Sign in or
+  set up the connector yourself, then try again; knowcat won't work around a
+  denied read
+- **`validate_hub.py` reports a problem:** Fix the reported table or link, then
+  run `/knowcat setup` or the validator again
+- **"Contract versions differ":** Update knowcat and mojrepos to the same
+  release
 
 ## Files
 
-| Path                             | Contents                                                                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SKILL.md`                       | Instructions the assistant follows                                                                                                               |
-| `references/hub-layout.md`       | Hub structure, records and migration rules                                                                                                       |
-| `references/sources.md`          | Read-only source integrations and connector research                                                                                             |
-| `references/handoff-contract.md` | Shared contract with mojrepos (identical in both skills)                                                                                         |
-| `assets/`                        | Templates for the hub index, overview, tasks and session capture                                                                                 |
-| `scripts/`                       | Python scripts for hub resolution, status, listing, table updates, validation, setup checks and the GitHub refresh writer; run any with `--help` |
-| `docs/diagrams/`                 | Mermaid sources (`*.mmd`) for the diagrams in this README                                                                                        |
+- **`SKILL.md`:** Instructions the assistant follows
+- **`references/hub-layout.md`:** Hub structure, records and migration rules
+- **`references/sources.md`:** Read-only source integrations and connector
+  research
+- **`references/handoff-contract.md`:** Shared contract with mojrepos (identical
+  in both skills)
+- **`assets/`:** Templates for the hub index, overview, tasks and session
+  capture
+- **`scripts/`:** Python scripts for hub resolution, status, listing, table
+  updates, validation, setup checks and the GitHub refresh writer; run any with
+  `--help`
 
 ## Contributing
 
@@ -295,8 +306,5 @@ under `toolkits/technical-architecture/knowcat/`, bump the toolkit version, and 
 pull request. If you change `references/handoff-contract.md` or
 `scripts/write_github_refresh.py`, make the same change in mojrepos and bump the
 contract version.
-
-Diagrams are Mermaid, kept in `docs/diagrams/*.mmd` and embedded in this
-README. If you change one, update both.
 
 Licence: MIT.
