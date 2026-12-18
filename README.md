@@ -32,6 +32,20 @@ This section is generated from the `toolkits/` directory by `scripts/update-read
 
 <!-- END GENERATED TOOLKITS -->
 
+## Universal writing skills
+
+After installing the universal toolkit, attach a document or paste text in
+Copilot Chat. Ask for the task in plain English or use a slash command.
+
+- `/simplify-complex-writing` rewrites a passage for a general audience.
+- `/write-high-quality-content` drafts content from a brief. Include the topic,
+  audience and type of document, for example a setup guide for new developers.
+- `/review-govuk-content` checks a draft against GOV.UK guidance and suggests
+  changes in a table. It flags any guidance it cannot verify.
+
+These skills adapt prompts from the [AI Knowledge Hub](https://ai.gov.uk/knowledge-hub/prompts/).
+Only share material approved for use with Copilot. Check the output before publishing.
+
 ## Contributing toolkits
 
 Teams are welcome to add their own families, teams, and toolkits to this repository.
