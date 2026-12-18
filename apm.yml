@@ -51,4 +51,4 @@ marketplace:
     - name: technical-architecture-mojrepos
       description: Skill to find, research and inventory MoJ GitHub repositories from a local knowledge hub (Python)
       source: ./toolkits/technical-architecture/mojrepos
-      version: 1.0.0
+      version: 1.1.0

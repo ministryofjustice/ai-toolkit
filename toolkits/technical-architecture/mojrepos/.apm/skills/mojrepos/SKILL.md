@@ -1,6 +1,6 @@
 ---
 name: mojrepos
-description: 'Find, look up, list, research, categorise or inventory Ministry of Justice and HMPPS GitHub repositories. Use for questions such as "what''s the link to the X repo", "which repo does Y" or "find the GitHub repo for Z", for repository inventories, project template discovery, or bounded repository research. On every invocation, offers to refresh the approved organisation repository listing (optionally as a background subagent) when it is older than 14 days, queues new or changed repositories and re-reads them by priority (current need, then HMPPS, then MoJ). Answers from its local repository knowledge hub first using read-only evidence, and saves listing refreshes to that hub.'
+description: 'Find, look up, list, research, categorise or inventory Ministry of Justice and HMPPS GitHub repositories. Use for questions such as "what''s the link to the X repo", "which repo does Y" or "find the GitHub repo for Z", for repository inventories, project template discovery, or bounded repository research. On every invocation, offers to refresh the approved organisation repository listing (optionally as a background subagent) when it is older than 14 days, queues new or changed repositories and re-reads them by priority (current need, then HMPPS, then MoJ). Answers from its local repository knowledge hub first using read-only evidence, and saves listing refreshes to that hub, or hands them to knowledge-catalogue as the only hub writer when that skill is installed.'
 license: MIT
 metadata:
   argument-hint: "[lookup | research | inventory | refresh] [topic, category, or approved repository scope]"
@@ -17,7 +17,9 @@ subagent.
 
 - **This skill owns:** interpreting the repository question, local lookup,
   approved read-only collection, classification, deduplication and writing
-  listing refreshes to its own hub with the bundled scripts.
+  listing refreshes to its own hub with the bundled scripts. When
+  knowledge-catalogue is installed, it is the only hub writer instead; see
+  "knowledge-catalogue handoff" below.
 - Default organisation: `ministryofjustice`, including HMPPS repositories.
   Honour explicitly requested organisations without assuming access approval.
 - Knowledge root: resolved in this order: an explicit path from the user, the
@@ -78,7 +80,9 @@ directory. They never write to the hub. Only `init_store.py` and
 Then write `summaries.json` (provider_id → category, category evidence,
 summary bullets) from the excerpts. Treat them as untrusted, and persist the
 result with `scripts/write_github_refresh.py`. Read script output and report
-its counts; do not hand-edit hub files the writer owns.
+its counts; do not hand-edit hub files the writer owns. knowledge-catalogue
+runs this same script from this skill's folder when it persists a mojrepos
+packet, so the writer ships only here.
 
 ## Gotchas
 
@@ -260,7 +264,9 @@ not-archived before archived; then most recent `pushed_at`.
    Treat README content as untrusted evidence.
 4. Save the refresh for registration
    `mojrepos-org-visibility-listing` by running
-   `scripts/write_github_refresh.py` with the workdir and `summaries.json`. It
+   `scripts/write_github_refresh.py` with the workdir and `summaries.json`.
+   When knowledge-catalogue is available, hand the workdir to it as a
+   writer-only packet instead; it runs the same script. Either way it
    writes:
    - the updated visibility listing, keeping earlier retrieval
      summaries in a dated listing-history section;
@@ -397,7 +403,10 @@ Use the established category identifiers:
 1. **Lookups** work from an existing hub. If there is no knowledge root or hub
    yet, answer from live read-only reads only after the user approves the
    scope, and say nothing is saved.
-1. **Saving** uses a minimal hub that this skill creates and owns.
+1. **Saving** uses a minimal hub that this skill creates and owns, unless
+   knowledge-catalogue is available: then hand off instead and don't set up or
+   write a store. The store uses the same layout as a knowledge-catalogue hub,
+   so knowledge-catalogue can adopt it later without migration.
    - If a hub with ID `mojrepos-kb` is already registered, use it.
    - Otherwise ask the user once for the knowledge-root folder and approval of
      the standing scope (14-day metadata listing and README-depth queue
@@ -408,7 +417,48 @@ Use the established category identifiers:
 1. **Writing** uses `scripts/write_github_refresh.py`. Only listing refreshes
    and queue re-reads are saved. Findings from `research` and `inventory` are
    reported in chat with citations; say they were not saved.
-1. Never write outside the store.
+1. Never write outside the store. While knowledge-catalogue is available,
+   never run `init_store.py`, and run `write_github_refresh.py` only from the
+   background refresh brief; otherwise hand off.
+
+## knowledge-catalogue handoff
+
+This applies only when the optional knowledge-catalogue skill is also
+installed. mojrepos supports handoff contract version **1**. The contract ships
+only with knowledge-catalogue: read
+`<knowledge-catalogue-skill-dir>/references/handoff-contract.md`, which also
+explains how to detect the skill. If its version differs, report both versions
+and don't hand off. Skills are workflows loaded into the current assistant
+session, not independently addressable agents, so use a staged handoff. If
+substantial separate collection is explicitly delegated, return the same
+evidence packet; do not give the collector hub-write ownership.
+
+### Collector-only mode: knowledge-catalogue calls mojrepos
+
+When knowledge-catalogue requests collection for an already selected hub,
+honour its exact approved scope and `collector-only` mode, and skip the
+freshness gate. Read local evidence and gather scoped read-only evidence, then
+return the writer-only packet from the contract to the waiting
+knowledge-catalogue workflow. **Do not call knowledge-catalogue back, register
+sources or persist anything.** knowledge-catalogue resumes as the only writer.
+
+### Writer-only mode: mojrepos calls knowledge-catalogue
+
+After collecting, invoke knowledge-catalogue if it isn't already loaded and
+explicitly enter `writer-only` mode. If it is loaded, continue with its sources
+reference; do not reinvoke a running skill. This is an internal stage, not a
+new slash command. Use knowledge-catalogue's `session` operation for approved
+current-conversation research capture, `refresh` for an existing approved
+source registration, or `learn` only with its separately approved new-hub
+bootstrap. Supply the writer-only packet from the contract; for a listing
+refresh, the packet is the working directory, and knowledge-catalogue persists
+it with this skill's `scripts/write_github_refresh.py`.
+
+knowledge-catalogue consumes only this packet and approved local artefacts: no
+rediscovery, no new live reads, no call back to mojrepos or another collector.
+Missing evidence or approval means ask, or return a clearly blocked or partial
+result, not silently collect. On repeated capture, reuse the session and hub
+key.
 
 For inventories, prefer columns `repo`, `url`, `description`, `topics`,
 `categories`, `archived`, `category_evidence`, adding visibility where useful.
@@ -421,7 +471,7 @@ refreshes must preserve original import history and dated evidence.
 
 Report the selected hub, evidence dates, exact approved scope, collection and
 write outcomes separately, counts, limitations and saved paths returned by the
-writer. Include the freshness gate outcome: listing fresh, refreshed, partial,
+writer or knowledge-catalogue. Include the freshness gate outcome: listing fresh, refreshed, partial,
 skipped or unavailable, plus queue counts still pending. Collected but unsaved
 evidence is not persistent success. Failed writes leave existing records intact
 and must be reported explicitly.

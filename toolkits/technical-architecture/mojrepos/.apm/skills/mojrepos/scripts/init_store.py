@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Create the mojrepos store: a minimal knowledge hub the skill writes to.
 
-Use only when the user has approved the location and the standing listing
-scope. The layout is a root hubs.md row, <hub>/index.md with registration and
-coverage tables, and <hub>/sources/github/.
+Use only when knowledge-catalogue is not installed and the user has approved
+the location and the standing listing scope. The layout is a root hubs.md row,
+<hub>/index.md with registration and coverage tables, and <hub>/sources/github/,
+the same as a knowledge-catalogue hub, so knowledge-catalogue can adopt the
+store later without migration.
 
 Usage:
   python3 init_store.py --knowledge-root DIR --approval "user's words" [--save-config]
@@ -85,7 +87,7 @@ def index_text(hub_id: str, name: str, org: str, approval: str, created: str) ->
 Hub ID: `{hub_id}`
 Aliases: none
 Scope: MoJ GitHub repository discovery, categorisation and inventory, created by
-the mojrepos skill on {created}.
+the mojrepos skill on {created}. knowledge-catalogue can adopt this hub as it is.
 
 ## Start here
 

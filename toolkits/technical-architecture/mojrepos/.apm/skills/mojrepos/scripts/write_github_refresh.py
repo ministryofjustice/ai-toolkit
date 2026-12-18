@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Persist a mojrepos listing refresh into a knowledge hub.
 
-The only script that writes refresh results to the hub. Consumes only the
-workdir evidence: listing.json, queue.json, evidence.json and an
-assistant-written summaries.json. Makes no network calls.
+The only script that writes refresh results to the hub. It ships only with
+mojrepos: knowledge-catalogue runs this copy as the writer when it is
+installed. Consumes only the workdir evidence: listing.json, queue.json,
+evidence.json and an assistant-written summaries.json. Makes no network calls.
 
 Usage:
   python3 write_github_refresh.py --hub HUB --workdir DIR
