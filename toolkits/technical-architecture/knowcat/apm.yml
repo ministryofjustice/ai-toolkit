@@ -1,0 +1,14 @@
+---
+name: technical-architecture-knowcat
+version: 1.0.0
+description: Knowcat Toolkit
+author: Technical Architecture
+targets:
+  - copilot
+  - claude
+  - codex
+dependencies:
+  apm: []
+  mcp: []
+includes: auto
+scripts: {}

@@ -1,0 +1,28 @@
+flowchart LR
+  root["knowledge root/"]
+  reg["hubs.md<br/>registry of hubs"]
+  conf["confluence-spaces.md<br/>scanner registry"]
+  hub["&lt;Hub&gt;/"]
+  idx["index.md<br/>map, registered sources,<br/>coverage"]
+  ov["overview.md"]
+  tasks["tasks.md"]
+  src["sources/&lt;source&gt;/<br/>one record per item"]
+  sess["sessions/"]
+  drafts["drafts/"]
+  ci["confluence-index/"]
+
+  root --> reg
+  root --> conf
+  root --> hub
+  hub --> idx
+  hub --> ov
+  hub --> tasks
+  hub --> src
+  hub --> sess
+  hub --> drafts
+  hub --> ci
+
+  classDef folder fill:#cce2d8,stroke:#00703c,color:#0b0c0c
+  classDef file fill:#f3f2f1,stroke:#505a5f,color:#0b0c0c
+  class root,hub,src,sess,drafts,ci folder
+  class reg,conf,idx,ov,tasks file
