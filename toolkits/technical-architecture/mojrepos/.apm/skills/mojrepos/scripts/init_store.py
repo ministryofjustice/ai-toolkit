@@ -165,8 +165,7 @@ def main() -> int:
                 a.hub_id,
                 cell(a.name.strip()),
                 "none",
-                "MoJ GitHub repository listing, queue and research records "
-                "(mojrepos store)",
+                "MoJ GitHub repository listing, queue and research records (mojrepos store)",
                 f"[{cell(a.name.strip())}/index.md](./{quote(a.name.strip())}/index.md)",
             ]
         )

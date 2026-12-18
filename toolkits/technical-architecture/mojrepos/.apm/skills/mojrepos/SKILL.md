@@ -299,7 +299,7 @@ not-archived before archived; then most recent `pushed_at`.
    require clarification; do not silently create one or fall back to another
    hub.
 3. Assess source dates, retrieval methods, filters, exclusions and limitations.
-   Imported indexes and template supplements are partial snapshots,
+   Imported indices and template supplements are partial snapshots,
    not proof of current or complete coverage. Preserve their historical tags
    and schemas when citing them.
 4. Answer sufficient local lookups with citations and evidence dates. If facts

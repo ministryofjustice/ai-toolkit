@@ -136,12 +136,20 @@ Copy the `mojrepos` folder into your assistant's user skill folder:
 
 ## Dependencies
 
-| Dependency          | Required?                       | Why                                                                                       | Install                                                                                 | Check                                                                    |
-| ------------------- | ------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Python 3.9 or later | Required                        | Runs the bundled scripts (standard library only)                                          | [python.org/downloads](https://www.python.org/downloads/)                               | `python3 --version`                                                      |
-| GitHub CLI (`gh`)   | Required for scripted refreshes | The bundled listing and README scripts make read-only GitHub API calls with `gh`, not MCP | [cli.github.com](https://cli.github.com/), then `gh auth login`                         | `gh auth status`                                                         |
-| GitHub MCP server   | Required for live collection    | Read-only GitHub tools for your assistant; local lookups can still work without it        | [github/github-mcp-server](https://github.com/github/github-mcp-server)                 | Verify the assistant can make an authenticated, read-only GitHub request |
-| APM                 | Optional                        | Easiest way to install and update                                                         | [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/) | `apm --version`                                                          |
+- **Python 3.9 or later (required):** runs the bundled scripts (standard
+  library only). Install from [python.org](https://www.python.org/downloads/)
+  and check with `python3 --version`.
+- **GitHub CLI `gh` (required for scripted refreshes):** the bundled listing and
+  README scripts make read-only GitHub API calls with `gh`, not MCP. Install
+  from [cli.github.com](https://cli.github.com/), run `gh auth login`, and check
+  with `gh auth status`.
+- **GitHub MCP server (required for live collection):** read-only GitHub tools
+  for your assistant; local lookups can still work without it. Install from
+  [github/github-mcp-server](https://github.com/github/github-mcp-server) and
+  check that the assistant can make an authenticated, read-only GitHub request.
+- **APM (optional):** the easiest way to install and update. Follow the
+  [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/)
+  and check with `apm --version`.
 
 APM declares the MCP dependency, but installation does not prove that the
 assistant has authenticated access. Check your host configuration and sign in
