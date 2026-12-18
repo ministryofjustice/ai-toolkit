@@ -2,9 +2,11 @@
 
 Contract version: **1**
 
-This file is shipped, byte for byte, in both `knowledge-catalogue/references/` and
-`mojrepos/references/`. Change both copies together and increase the version.
-If the two skills report different versions, say so and stop the handoff.
+This file ships only with knowledge-catalogue. When both skills are installed,
+mojrepos reads it from `<knowledge-catalogue-skill-dir>/references/` and checks
+it against the contract version mojrepos supports. If the versions differ, say
+so and stop the handoff. Increase the version for any change, and update the
+version mojrepos supports to match.
 
 Each skill works on its own. This contract applies only when both are
 available in the same session.
@@ -83,8 +85,9 @@ limitations: <failed or unavailable reads; never invent successful evidence>
 For a listing refresh, the packet is the mojrepos working directory
 (`listing.json`, `queue.json`, `evidence.json`, `summaries.json`). Name it in
 `evidence` and `coverage`, and knowledge-catalogue persists it with
-`<knowledge-catalogue-skill-dir>/scripts/write_github_refresh.py` instead of editing hub
-files by hand.
+`<mojrepos-skill-dir>/scripts/write_github_refresh.py` instead of editing hub
+files by hand. The writer ships only with mojrepos, which is always installed
+when a mojrepos packet exists.
 
 knowledge-catalogue consumes only the packet and approved local artefacts: no new live
 reads, no call back to mojrepos or another collector. Missing evidence or

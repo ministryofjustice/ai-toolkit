@@ -101,7 +101,8 @@ proposal, and do not route around a denied read.
   return/record its limitations or ask for missing approval/evidence, never
   silently re-enter collection. If a skill is already loaded, continue its
   workflow without reinvoking it. For a mojrepos listing refresh, the packet is
-  the mojrepos workdir: run `scripts/write_github_refresh.py` on it rather than
+  the mojrepos workdir: run mojrepos's
+  `<mojrepos-skill-dir>/scripts/write_github_refresh.py` on it rather than
   editing the listing, queue or coverage row by hand.
 - The handoff modes are internal stages, not additional slash commands. Apply
   the packet under the approved `session` operation for current-conversation

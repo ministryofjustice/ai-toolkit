@@ -58,8 +58,10 @@ docstring (`--help`).
 - **`validate_hub.py HUB [--files ...]`:** Check tables and links before
   reporting a save
 - **`setup_status.py`:** `/knowledge-catalogue setup` checklist
-- **`write_github_refresh.py`:** Writer-only persistence of a mojrepos listing
-  refresh; stops if hub files changed since collection
+- **`write_github_refresh.py`:** ships with mojrepos, not this skill. Run
+  `<mojrepos-skill-dir>/scripts/write_github_refresh.py` for writer-only
+  persistence of a mojrepos listing refresh; it stops if hub files changed since
+  collection
 
 `hubkit.py` is the shared module; don't run it directly.
 

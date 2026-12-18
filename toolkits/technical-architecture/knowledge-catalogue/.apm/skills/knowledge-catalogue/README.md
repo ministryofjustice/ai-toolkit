@@ -240,9 +240,11 @@ sequenceDiagram
 
 _How knowledge-catalogue and mojrepos work together._
 
-The rules are in the [handoff contract](references/handoff-contract.md). Both
-skills ship an identical copy, and refuse to hand over if their versions
-differ.
+The rules are in the [handoff contract](references/handoff-contract.md), which
+ships with knowledge-catalogue. mojrepos reads it when both skills are
+installed and refuses to hand over if it supports a different contract
+version. The GitHub refresh writer, `write_github_refresh.py`, ships with
+mojrepos, and knowledge-catalogue runs that copy.
 
 ## Supported assistants
 
@@ -290,21 +292,19 @@ differ.
 - **`references/hub-layout.md`:** Hub structure, records and migration rules
 - **`references/sources.md`:** Read-only source integrations and connector
   research
-- **`references/handoff-contract.md`:** Shared contract with mojrepos (identical
-  in both skills)
+- **`references/handoff-contract.md`:** Handoff contract with mojrepos, which
+  mojrepos reads from here
 - **`assets/`:** Templates for the hub index, overview, tasks and session
   capture
 - **`scripts/`:** Python scripts for hub resolution, status, listing, table
-  updates, validation, setup checks and the GitHub refresh writer; run any with
-  `--help`
+  updates, validation and setup checks; run any with `--help`
 
 ## Contributing
 
 Change the source in
 [ministryofjustice/ai-toolkit](https://github.com/ministryofjustice/ai-toolkit)
 under `toolkits/technical-architecture/knowledge-catalogue/`, bump the toolkit version, and open a
-pull request. If you change `references/handoff-contract.md` or
-`scripts/write_github_refresh.py`, make the same change in mojrepos and bump the
-contract version.
+pull request. If you change `references/handoff-contract.md`, increase its
+contract version and update the version mojrepos supports to match.
 
 Licence: MIT.
