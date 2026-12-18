@@ -11,7 +11,7 @@ Usage:
       [--expect-sha SHA256] [--dry-run] [--knowledge-root DIR]
   python3 upsert_table_row.py --registry hubs|confluence-spaces --key-col "Hub ID" --row '{...}'
 
---registry targets one of the two root registries knowcat may write
+--registry targets one of the two root registries knowledge-catalogue may write
 (hubs.md or confluence-spaces.md) instead of a hub file.
 
 --row is JSON keyed by column header; missing columns keep their old value on

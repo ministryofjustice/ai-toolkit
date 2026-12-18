@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Report knowcat setup status with fixes for anything missing.
+"""Report knowledge-catalogue setup status with fixes for anything missing.
 
 Checks the knowledge root, hub registry and indexes, companion skills, the gh
 CLI sign-in and whether an Atlassian MCP server is configured for Copilot CLI.
@@ -71,7 +71,7 @@ def root_checks(root: Path | None, source: str) -> list:
                 not missing,
                 True,
                 f"{len(hubs)} hubs" + (f"; missing index: {', '.join(missing)}" if missing else ""),
-                "Fix the index links in hubs.md, or run /knowcat learn to create a hub",
+                "Fix the index links in hubs.md, or run /knowledge-catalogue learn to create a hub",
             )
         )
     else:
@@ -81,7 +81,7 @@ def root_checks(root: Path | None, source: str) -> list:
                 False,
                 True,
                 "not found",
-                "Create hubs.md in the knowledge root, or run /knowcat learn <hub>",
+                "Create hubs.md in the knowledge root, or run /knowledge-catalogue learn <hub>",
             )
         )
     checks.append(
@@ -97,7 +97,7 @@ def root_checks(root: Path | None, source: str) -> list:
 
 
 def companion_checks() -> list:
-    """Check that the companion skills are installed next to knowcat."""
+    """Check that the companion skills are installed next to knowledge-catalogue."""
     checks = []
     for skill in ("mojrepos", "confluence-scanner"):
         found = (SKILL_DIR.parent / skill / "SKILL.md").is_file()
@@ -106,8 +106,12 @@ def companion_checks() -> list:
                 f"Companion skill: {skill}",
                 found,
                 False,
-                "installed next to knowcat" if found else "not found next to knowcat",
-                f"Install the {skill} skill from the same source as knowcat",
+                (
+                    "installed next to knowledge-catalogue"
+                    if found
+                    else "not found next to knowledge-catalogue"
+                ),
+                f"Install the {skill} skill from the same source as knowledge-catalogue",
             )
         )
     return checks

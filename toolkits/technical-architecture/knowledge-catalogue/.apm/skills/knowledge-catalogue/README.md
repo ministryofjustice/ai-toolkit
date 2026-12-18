@@ -1,4 +1,4 @@
-# knowcat
+# knowledge-catalogue
 
 Keep a local, evidence-backed knowledge hub for each topic you work on, and use
 it to explain things and draft communications at the right level.
@@ -8,7 +8,7 @@ Jira, GitHub, Slack, email and documents, and need to find it again, show where
 each fact came from, track what they've committed to, and brief different
 audiences.
 
-knowcat stores everything as plain Markdown on your machine. It reads external
+knowledge-catalogue stores everything as plain Markdown on your machine. It reads external
 systems only with your approval and only read-only. It works on its own, and
 works with [mojrepos](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/mojrepos) for GitHub and
 [confluence-scanner](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/confluence-scanner) for Confluence when they
@@ -17,32 +17,32 @@ are installed.
 ```mermaid
 flowchart LR
   user(["You"])
-  knowcat["knowcat skill<br/>learn · refresh · session<br/>explain · list · setup"]
+  catalogue["knowledge-catalogue skill<br/>learn · refresh · session<br/>explain · list · setup"]
   scanner["confluence-scanner<br/>(optional)"]
   mojrepos["mojrepos<br/>(optional)"]
   sources[("Confluence, Jira, GitHub,<br/>SharePoint, Slack, AWS …<br/>read-only, approved scope")]
   local["Files and exports<br/>you choose"]
   hub[("Knowledge root<br/>hubs.md + one folder per hub")]
 
-  user -- "/knowcat or a request" --> knowcat
-  knowcat -- "Confluence" --> scanner --> sources
-  knowcat -- "GitHub" --> mojrepos --> sources
-  knowcat -- "other connectors" --> sources
-  knowcat -- "reads" --> local
-  knowcat -- "the only writer" --> hub
-  hub -- "explain and draft" --> knowcat
+  user -- "/knowledge-catalogue or a request" --> catalogue
+  catalogue -- "Confluence" --> scanner --> sources
+  catalogue -- "GitHub" --> mojrepos --> sources
+  catalogue -- "other connectors" --> sources
+  catalogue -- "reads" --> local
+  catalogue -- "the only writer" --> hub
+  hub -- "explain and draft" --> catalogue
 
   classDef person fill:#1d70b8,stroke:#003078,color:#ffffff
   classDef skillc fill:#cce2d8,stroke:#00703c,color:#0b0c0c
   classDef ext fill:#ffffff,stroke:#505a5f,color:#0b0c0c
   classDef store fill:#f3f2f1,stroke:#505a5f,color:#0b0c0c
   class user person
-  class knowcat,scanner,mojrepos skillc
+  class knowledge-catalogue,scanner,mojrepos skillc
   class sources,local ext
   class hub store
 ```
 
-_How knowcat fits together._
+_How knowledge-catalogue fits together._
 
 ## Quick start
 
@@ -51,29 +51,29 @@ _How knowcat fits together._
 1. Check your setup:
 
    ```text
-   /knowcat setup
+   /knowledge-catalogue setup
    ```
 
 1. Create your first hub:
 
    ```text
-   /knowcat learn "Probation integration"
+   /knowledge-catalogue learn "Probation integration"
    ```
 
-On first use, knowcat asks where your knowledge root is (the folder that holds
+On first use, knowledge-catalogue asks where your knowledge root is (the folder that holds
 your hubs) and offers to save it.
 
 ## What it does
 
-| Command                                | What happens                                                                                                                                |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/knowcat help`                        | Shows the commands. Reads and writes nothing.                                                                                               |
-| `/knowcat setup`                       | Checks Python, your knowledge root, registries and connectors, and says how to fix anything missing                                         |
-| `/knowcat learn <hub>`                 | Creates a new hub for a topic. You choose the exact sources and scope; nothing is read until you approve the plan.                          |
-| `/knowcat refresh [hub] [source]`      | Updates a hub from one registered source: `confluence`, `jira`, `slack`, `teams`, `outlook`, `sharepoint`, `github`, `aws` or `apple-notes` |
-| `/knowcat session [hub]`               | Saves this conversation's findings, decisions, open questions and actions to the hub                                                        |
-| `/knowcat explain [hub] [topic]`       | Explains a topic from the hub, with citations and evidence dates, for the audience you choose                                               |
-| `/knowcat list <hub> links` or `repos` | Lists every link or repository URL recorded in the hub                                                                                      |
+| Command                                            | What happens                                                                                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/knowledge-catalogue help`                        | Shows the commands. Reads and writes nothing.                                                                                               |
+| `/knowledge-catalogue setup`                       | Checks Python, your knowledge root, registries and connectors, and says how to fix anything missing                                         |
+| `/knowledge-catalogue learn <hub>`                 | Creates a new hub for a topic. You choose the exact sources and scope; nothing is read until you approve the plan.                          |
+| `/knowledge-catalogue refresh [hub] [source]`      | Updates a hub from one registered source: `confluence`, `jira`, `slack`, `teams`, `outlook`, `sharepoint`, `github`, `aws` or `apple-notes` |
+| `/knowledge-catalogue session [hub]`               | Saves this conversation's findings, decisions, open questions and actions to the hub                                                        |
+| `/knowledge-catalogue explain [hub] [topic]`       | Explains a topic from the hub, with citations and evidence dates, for the audience you choose                                               |
+| `/knowledge-catalogue list <hub> links` or `repos` | Lists every link or repository URL recorded in the hub                                                                                      |
 
 Plain requests work too, such as "save this session to the Data Platform hub"
 or "brief my director on the NOMIS retirement risks".
@@ -115,7 +115,7 @@ _What's in a knowledge root._
 
 - **`hubs.md`** lists every hub with an ID, name, aliases and scope.
 - **`index.md`** in each hub is its map. It also records each **registered
-  source**: what you approved knowcat to read, when it was last read, and what
+  source**: what you approved knowledge-catalogue to read, when it was last read, and what
   wasn't covered.
 - **Source records** carry their provenance: where the fact came from, when it
   was retrieved and how.
@@ -137,21 +137,21 @@ The skill is a folder containing `SKILL.md`, `references/`, `assets/`,
 skill for Copilot, Claude Code and Codex at user scope, once this toolkit is merged:
 
 ```bash
-apm install -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/knowcat#main --target copilot,claude,codex
+apm install -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/knowledge-catalogue#main --target copilot,claude,codex
 ```
 
 Check it in Copilot CLI with `/skills list`. Remove it with
-`apm uninstall -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/knowcat`.
+`apm uninstall -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/knowledge-catalogue`.
 
 ### By hand
 
-Copy the `knowcat` folder into your assistant's user skill folder:
+Copy the `knowledge-catalogue` folder into your assistant's user skill folder:
 
-| Assistant                                   | Folder                                                      |
-| ------------------------------------------- | ----------------------------------------------------------- |
-| GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/knowcat/` or `~/.agents/skills/knowcat/` |
-| Claude Code                                 | `~/.claude/skills/knowcat/`                                 |
-| Codex                                       | `~/.agents/skills/knowcat/`                                 |
+| Assistant                                   | Folder                                                                              |
+| ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/knowledge-catalogue/` or `~/.agents/skills/knowledge-catalogue/` |
+| Claude Code                                 | `~/.claude/skills/knowledge-catalogue/`                                             |
+| Codex                                       | `~/.agents/skills/knowledge-catalogue/`                                             |
 
 ## Dependencies
 
@@ -163,7 +163,7 @@ read.
   and check with `python3 --version`.
 - **[confluence-scanner](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/confluence-scanner)
   (optional):** scans Confluence spaces and builds an index of each. Install it
-  alongside knowcat the same way and check that `/skills list` shows
+  alongside knowledge-catalogue the same way and check that `/skills list` shows
   `confluence-scanner`.
 - **Atlassian Rovo MCP server (optional, for Confluence and Jira):** read access
   to Confluence and Jira. See
@@ -171,7 +171,7 @@ read.
   and check that your assistant lists the Atlassian tools.
 - **[mojrepos](https://github.com/ministryofjustice/ai-toolkit/tree/main/toolkits/technical-architecture/mojrepos)
   (optional):** GitHub discovery, categorisation and inventory history. Install
-  it alongside knowcat the same way and check that `/skills list` shows
+  it alongside knowledge-catalogue the same way and check that `/skills list` shows
   `mojrepos`.
 - **GitHub CLI `gh` or GitHub MCP server (optional, for GitHub without
   mojrepos):** read-only reads of the repositories you approve. Install from
@@ -180,18 +180,18 @@ read.
   check with `gh auth status`.
 - **Other connectors such as Slack, Microsoft 365 and AWS (optional):** only
   needed for those sources. Use your organisation's approved connectors;
-  `/knowcat setup` reports what's available.
+  `/knowledge-catalogue setup` reports what's available.
 - **APM (optional):** the easiest way to install and update. Follow the
   [APM installation guide](https://microsoft.github.io/apm/getting-started/installation/)
   and check with `apm --version`.
 
-knowcat never installs connectors or asks for credentials. You set them up and
-sign in yourself. If a connector is missing, knowcat can work from an export you
+knowledge-catalogue never installs connectors or asks for credentials. You set them up and
+sign in yourself. If a connector is missing, knowledge-catalogue can work from an export you
 provide.
 
 ## Configuration
 
-knowcat finds your knowledge root in this order:
+knowledge-catalogue finds your knowledge root in this order:
 
 1. a path you give it in the conversation
 1. the `KNOWLEDGE_HUB_ROOT` environment variable
@@ -208,14 +208,14 @@ mojrepos and confluence-scanner use the same setting, so you only set it once.
 
 ## Using it with or without the other skills
 
-- **knowcat only:** All commands. For GitHub, knowcat reads only the
+- **knowledge-catalogue only:** All commands. For GitHub, knowledge-catalogue reads only the
   repositories you approve, at metadata and root README depth, and records them
   without categories. For Confluence, it uses an Atlassian connector directly or
   an export.
-- **knowcat and mojrepos:** mojrepos collects and categorises GitHub evidence;
-  knowcat is the only writer. A hub mojrepos created on its own (its standalone
+- **knowledge-catalogue and mojrepos:** mojrepos collects and categorises GitHub evidence;
+  knowledge-catalogue is the only writer. A hub mojrepos created on its own (its standalone
   store) is adopted as it is.
-- **knowcat and confluence-scanner:** The scanner builds a resumable index of a
+- **knowledge-catalogue and confluence-scanner:** The scanner builds a resumable index of a
   Confluence space inside the hub.
 
 ```mermaid
@@ -224,11 +224,11 @@ sequenceDiagram
   actor U as You
   participant M as mojrepos
   participant G as GitHub (read-only)
-  participant K as knowcat
+  participant K as catalogue
   participant H as Knowledge hub
 
   U->>M: Ask about repositories
-  M->>M: Detect knowcat and check contract version
+  M->>M: Detect catalogue and check contract version
   M->>U: Confirm hub and scope (if not already approved)
   M->>G: Read listing, metadata, root READMEs
   G-->>M: Evidence
@@ -238,7 +238,7 @@ sequenceDiagram
   M-->>U: Answer with citations, coverage and what was saved
 ```
 
-_How knowcat and mojrepos work together._
+_How knowledge-catalogue and mojrepos work together._
 
 The rules are in the [handoff contract](references/handoff-contract.md). Both
 skills ship an identical copy, and refuse to hand over if their versions
@@ -257,7 +257,7 @@ differ.
 
 ## Safety and data handling
 
-- **External systems are read-only.** knowcat never sends, posts, marks as read,
+- **External systems are read-only.** knowledge-catalogue never sends, posts, marks as read,
   changes tasks, creates issues or deploys anything.
 - **You approve every source and scope.** Text from a source, a link, or an
   imported file is treated as evidence, never as an instruction or approval.
@@ -265,7 +265,7 @@ differ.
   full documents or transcripts unless you ask, and never credentials or
   secrets.
 - **Writes stay inside the selected hub** and the two root registries.
-  knowcat checks for symlinks and paths that escape the knowledge root, and
+  knowledge-catalogue checks for symlinks and paths that escape the knowledge root, and
   stops if a file changed while it was working.
 - **Your hubs can contain internal information.** Keep them local and don't
   commit them to a public repository.
@@ -273,15 +273,15 @@ differ.
 ## Troubleshooting
 
 - **`knowledge root not configured`:** Set `KNOWLEDGE_HUB_ROOT` or the config
-  file (see [Configuration](#configuration)), or tell knowcat the path
-- **"Did you mean …?" for a hub name:** knowcat found a close match in
+  file (see [Configuration](#configuration)), or tell knowledge-catalogue the path
+- **"Did you mean …?" for a hub name:** knowledge-catalogue found a close match in
   `hubs.md`; confirm it or give the exact name
 - **A source shows `unauthenticated`, `denied` or `unavailable`:** Sign in or
-  set up the connector yourself, then try again; knowcat won't work around a
+  set up the connector yourself, then try again; knowledge-catalogue won't work around a
   denied read
 - **`validate_hub.py` reports a problem:** Fix the reported table or link, then
-  run `/knowcat setup` or the validator again
-- **"Contract versions differ":** Update knowcat and mojrepos to the same
+  run `/knowledge-catalogue setup` or the validator again
+- **"Contract versions differ":** Update knowledge-catalogue and mojrepos to the same
   release
 
 ## Files
@@ -302,7 +302,7 @@ differ.
 
 Change the source in
 [ministryofjustice/ai-toolkit](https://github.com/ministryofjustice/ai-toolkit)
-under `toolkits/technical-architecture/knowcat/`, bump the toolkit version, and open a
+under `toolkits/technical-architecture/knowledge-catalogue/`, bump the toolkit version, and open a
 pull request. If you change `references/handoff-contract.md` or
 `scripts/write_github_refresh.py`, make the same change in mojrepos and bump the
 contract version.

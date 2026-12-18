@@ -1,4 +1,4 @@
-"""Shared helpers for knowcat scripts: config, hub registry, tables, URLs, safe writes.
+"""Shared helpers for knowledge-catalogue scripts: config, hub registry, tables, URLs, safe writes.
 
 Standard library only. No network access.
 """

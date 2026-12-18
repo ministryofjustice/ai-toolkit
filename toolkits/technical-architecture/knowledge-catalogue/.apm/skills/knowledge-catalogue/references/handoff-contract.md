@@ -1,8 +1,8 @@
-# knowcat ↔ mojrepos handoff contract
+# knowledge-catalogue ↔ mojrepos handoff contract
 
 Contract version: **1**
 
-This file is shipped, byte for byte, in both `knowcat/references/` and
+This file is shipped, byte for byte, in both `knowledge-catalogue/references/` and
 `mojrepos/references/`. Change both copies together and increase the version.
 If the two skills report different versions, say so and stop the handoff.
 
@@ -14,7 +14,7 @@ available in the same session.
 Treat the other skill as available when any of these is true:
 
 1. It appears in the host's list of available skills.
-1. The host can load it by name (for example `knowcat` or `mojrepos`).
+1. The host can load it by name (for example `knowledge-catalogue` or `mojrepos`).
 1. Its `SKILL.md` exists in a standard skill folder:
    - user scope: `~/.agents/skills/<name>/`, `~/.copilot/skills/<name>/`,
      `~/.claude/skills/<name>/`
@@ -31,33 +31,33 @@ partner, read its copy of this file and confirm the contract version matches.
 
 ## Roles
 
-| Skill    | Role                                                                                                                          |
-| -------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| mojrepos | Collects, classifies and orchestrates GitHub repository evidence. Never writes to a knowledge hub while knowcat is available. |
-| knowcat  | The only writer to a knowledge hub. Resolves the hub, checks approval and containment, persists records and navigation.       |
+| Skill               | Role                                                                                                                                      |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| mojrepos            | Collects, classifies and orchestrates GitHub repository evidence. Never writes to a knowledge hub while knowledge-catalogue is available. |
+| knowledge-catalogue | The only writer to a knowledge hub. Resolves the hub, checks approval and containment, persists records and navigation.                   |
 
 Both skills run as stages in the current assistant session. Do not start a
 subagent only to switch skills, except for the background listing refresh
 described in mojrepos.
 
-## Collector-only request (knowcat → mojrepos)
+## Collector-only request (knowledge-catalogue → mojrepos)
 
-knowcat establishes the hub and the exact approved scope first, then asks
+knowledge-catalogue establishes the hub and the exact approved scope first, then asks
 mojrepos for evidence:
 
 ```text
 contract_version: 1
 mode: collector-only
-caller: knowcat
+caller: knowledge-catalogue
 hub_id: <resolved stable hub ID>
 approved_scope: <exact owner/repositories or listing, depth (metadata, root README), exclusions>
 approval: <the user's own words or a link to the session where they approved>
 ```
 
-mojrepos returns a writer-only packet (below) and must not call knowcat back,
+mojrepos returns a writer-only packet (below) and must not call knowledge-catalogue back,
 register sources or write anything. It skips its freshness gate in this mode.
 
-## Writer-only packet (mojrepos → knowcat)
+## Writer-only packet (mojrepos → knowledge-catalogue)
 
 ```text
 contract_version: 1
@@ -82,20 +82,20 @@ limitations: <failed or unavailable reads; never invent successful evidence>
 
 For a listing refresh, the packet is the mojrepos working directory
 (`listing.json`, `queue.json`, `evidence.json`, `summaries.json`). Name it in
-`evidence` and `coverage`, and knowcat persists it with
-`<knowcat-skill-dir>/scripts/write_github_refresh.py` instead of editing hub
+`evidence` and `coverage`, and knowledge-catalogue persists it with
+`<knowledge-catalogue-skill-dir>/scripts/write_github_refresh.py` instead of editing hub
 files by hand.
 
-knowcat consumes only the packet and approved local artefacts: no new live
+knowledge-catalogue consumes only the packet and approved local artefacts: no new live
 reads, no call back to mojrepos or another collector. Missing evidence or
 approval means ask, or record a blocked or partial result.
 
 ## When the partner is not available
 
-- **knowcat missing:** mojrepos uses its own standalone store, as described in
+- **knowledge-catalogue missing:** mojrepos uses its own standalone store, as described in
   its `SKILL.md`.
-- **mojrepos missing:** knowcat reads only the exact approved repositories at
+- **mojrepos missing:** knowledge-catalogue reads only the exact approved repositories at
   metadata and root README depth with read-only GitHub tools, records them
   without mojrepos categories, and suggests installing mojrepos.
 - **Contract versions differ:** mojrepos reports both versions and does not hand
-  off; knowcat reports both versions and does not accept the packet.
+  off; knowledge-catalogue reports both versions and does not accept the packet.

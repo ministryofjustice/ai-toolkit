@@ -1,7 +1,7 @@
 ---
-name: technical-architecture-knowcat
+name: technical-architecture-knowledge-catalogue
 version: 1.0.0
-description: Knowcat Toolkit
+description: Knowledge Catalogue Toolkit
 author: Technical Architecture
 targets:
   - copilot

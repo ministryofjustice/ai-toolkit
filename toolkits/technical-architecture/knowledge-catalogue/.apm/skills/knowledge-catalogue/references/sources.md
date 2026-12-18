@@ -31,7 +31,7 @@ The following are access options, not claims of installed or working connectors.
 
 ## Learning a new topic
 
-The `/knowcat learn <hub>` workflow creates a new hub only after the user
+The `/knowledge-catalogue learn <hub>` workflow creates a new hub only after the user
 confirms its proposed name, topic, location, exact source scopes and bootstrap
 file mapping. Use the user's request to identify the topic; ask if it is
 ambiguous. Prompt for exact Confluence space(s), GitHub repository/repositories,
@@ -60,7 +60,7 @@ proposal, and do not route around a denied read.
   `<hub>/confluence-index`), reuse it after verifying its manifest identity.
   Supply `action: refresh`, exact `output_dir`,
   `knowledge_base: <hub>`, `registry_path: <knowledge-root>/confluence-spaces.md`,
-  explicit `caller_workspace`, stable hub `context_key`, `triggered_by: knowcat`,
+  explicit `caller_workspace`, stable hub `context_key`, `triggered_by: knowledge-catalogue`,
   and a non-sensitive reason/request identifier. Never append an extra space
   suffix to the exact output path.
 - Honour routing ambiguity, conflicting identity and active-scan blockers;
@@ -87,14 +87,14 @@ proposal, and do not route around a denied read.
   `lookup_repo.py`, not by searching every hub. Resolve it through `hubs.md` and
   consult relevant local snapshots before live collection. Their coverage and
   dates remain partial/historical; imports do not register live GitHub scopes.
-- `mojrepos` owns gathering, categorisation and orchestration. Knowcat is the
+- `mojrepos` owns gathering, categorisation and orchestration. Knowledge Catalogue is the
   sole knowledge writer. These are staged skills in the current assistant
   context by default, not independently launchable agents. Do not spawn a
   subagent simply to invoke a skill.
-- When knowcat needs repository discovery, establish the selected hub and exact
+- When knowledge-catalogue needs repository discovery, establish the selected hub and exact
   approved scope first, then load mojrepos in **collector-only** mode. Supply
   the confirmed scope and require an evidence packet with no writes or callback
-  to knowcat. Resume this workflow to persist the returned evidence.
+  to knowledge-catalogue. Resume this workflow to persist the returned evidence.
 - When invoked by mojrepos with a **writer-only** packet, consume only supplied
   evidence and approved local artifacts. Do not invoke mojrepos, a different
   collector, or live-source tools again. This applies even to a partial packet:
@@ -208,7 +208,7 @@ or files may be changed.
   - `getVisibleJiraProjects` – List accessible Jira projects
 - Register project key(s) and query scope (e.g., status, assignee, date range).
   Do not infer "all projects" or crawl unregistered projects without approval.
-- For knowcat hub integration, treat Jira as a reference source, not a task
+- For knowledge-catalogue hub integration, treat Jira as a reference source, not a task
   manager. Link issues by key and URL for traceability; do not import or modify
   issue state, comments, or custom fields.
 - Page through JQL results until the last page. On rate limiting, wait and
@@ -256,7 +256,7 @@ content stays malformed in the output. Report it; don't silently "fix" it.
 
 ## Setup operation guidance
 
-For `/knowcat setup`, run `scripts/setup_status.py` and report its checklist.
+For `/knowledge-catalogue setup`, run `scripts/setup_status.py` and report its checklist.
 It checks the knowledge root configuration, `hubs.md` and every hub index, the
 Confluence registry, companion skills, `gh` sign-in and whether Copilot CLI has
 an Atlassian MCP server configured, using read-only status commands only. Add

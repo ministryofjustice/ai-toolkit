@@ -29,7 +29,7 @@ This section is generated from the `toolkits/` directory by `scripts/update-read
 | EUCS App Platforms     | [documentation](toolkits/eucs-app-platforms/documentation)                       | EUCS App Platforms Documentation instructions.                                                     |
 | Integration Hub        | [engineering](toolkits/integration-hub/engineering)                              | Integration Hub engineering toolkit for the Ministry of Justice integration hub team instructions. |
 | Legal Aid Agency       | [software-development/Java](toolkits/legal-aid-agency/software-development/java) | Legal Aid Agency Java Software Development instructions.                                           |
-| Technical Architecture | [knowcat](toolkits/technical-architecture/knowcat)                               | Technical Architecture knowcat instructions.                                                       |
+| Technical Architecture | [knowledge-catalogue](toolkits/technical-architecture/knowledge-catalogue)       | Technical Architecture knowledge catalogue instructions.                                           |
 
 <!-- END GENERATED TOOLKITS -->
 

@@ -1,6 +1,6 @@
 ---
-name: knowcat
-description: "Use when invoking /knowcat or organising MoJ HMPPS technical architecture knowledge into hubs, learning a topic into a new hub, refreshing source summaries, capturing the current session, tracking workload, listing hub links and repos, showing setup status, or explaining hub topics and drafting audience-tailored communications. Uses local knowledge first, confluence-scanner and mojrepos where relevant, and read-only external sources."
+name: knowledge-catalogue
+description: "Use when invoking /knowledge-catalogue or organising MoJ HMPPS technical architecture knowledge into hubs, learning a topic into a new hub, refreshing source summaries, capturing the current session, tracking workload, listing hub links and repos, showing setup status, or explaining hub topics and drafting audience-tailored communications. Uses local knowledge first, confluence-scanner and mojrepos where relevant, and read-only external sources."
 license: MIT
 metadata:
   argument-hint: "help | setup | learn <hub> | refresh [hub] [source] | session [hub] | explain [hub] [topic] | list <hub> [links|repos]"
@@ -8,7 +8,7 @@ metadata:
 
 <!-- cspell:ignore Pltform --> <!-- codespell:ignore -->
 
-# Knowcat
+# Knowledge Catalogue
 
 Maintain a navigable, evidence-backed personal knowledge hub for a MoJ HMPPS
 technical architect. Help the user find information, manage commitments and
@@ -50,14 +50,14 @@ docstring (`--help`).
   suggestions (exit 3 means ask the user)
 - **`hub_status.py HUB [--max-age-days N]`:** Registrations, last successful
   reads and ages, open tasks, sessions
-- **`list_hub_resources.py HUB links` or `repos`:** `/knowcat list`; one URL per
+- **`list_hub_resources.py HUB links` or `repos`:** `/knowledge-catalogue list`; one URL per
   line
 - **`upsert_table_row.py --hub HUB --file F --section S --key-col C --row JSON
 --expect-sha SHA`:** Any table row change in a hub file, or `--registry hubs`
   for `hubs.md`
 - **`validate_hub.py HUB [--files ...]`:** Check tables and links before
   reporting a save
-- **`setup_status.py`:** `/knowcat setup` checklist
+- **`setup_status.py`:** `/knowledge-catalogue setup` checklist
 - **`write_github_refresh.py`:** Writer-only persistence of a mojrepos listing
   refresh; stops if hub files changed since collection
 
@@ -137,28 +137,28 @@ one per project or topic. Examples: "Platform Architecture", "Data Platform", "M
 Syntax:
 
 ```text
-/knowcat help                              # Show help & available commands
-/knowcat setup                             # Show setup status & missing steps
-/knowcat learn <hub>                       # Create new hub, select sources
-/knowcat refresh [<hub>] [<source>]        # Update local hub FROM external source
-/knowcat session [<hub>]                   # Save current conversation to hub
-/knowcat explain [<hub>] [<topic>]         # Search hub, explain topic
-/knowcat list <hub> links                  # List all links in hub
-/knowcat list <hub> repos                  # List all repos in hub
+/knowledge-catalogue help                              # Show help & available commands
+/knowledge-catalogue setup                             # Show setup status & missing steps
+/knowledge-catalogue learn <hub>                       # Create new hub, select sources
+/knowledge-catalogue refresh [<hub>] [<source>]        # Update local hub FROM external source
+/knowledge-catalogue session [<hub>]                   # Save current conversation to hub
+/knowledge-catalogue explain [<hub>] [<topic>]         # Search hub, explain topic
+/knowledge-catalogue list <hub> links                  # List all links in hub
+/knowledge-catalogue list <hub> repos                  # List all repos in hub
 ```
 
 Examples:
 
 ```text
-/knowcat setup
-/knowcat learn "Platform Hub"
-/knowcat refresh "Platform Hub" confluence
-/knowcat refresh "Platform Hub" jira
-/knowcat session "Platform Hub"
-/knowcat explain "Platform Hub" "architecture decisions"
-/knowcat explain "Platform Hub"
-/knowcat list "Platform Hub" links
-/knowcat list "Platform Hub" repos
+/knowledge-catalogue setup
+/knowledge-catalogue learn "Platform Hub"
+/knowledge-catalogue refresh "Platform Hub" confluence
+/knowledge-catalogue refresh "Platform Hub" jira
+/knowledge-catalogue session "Platform Hub"
+/knowledge-catalogue explain "Platform Hub" "architecture decisions"
+/knowledge-catalogue explain "Platform Hub"
+/knowledge-catalogue list "Platform Hub" links
+/knowledge-catalogue list "Platform Hub" repos
 ```
 
 1. Parse the operation first. A bare command or unknown operation returns this
@@ -373,7 +373,7 @@ When the user mentions specific repositories or asks to learn from repos:
    inventory history and listing refreshes.
 1. **A hub created by mojrepos's standalone store** (registered in `hubs.md`,
    usually `mojrepos-kb`) is an ordinary hub: adopt it as it is. Its
-   registration row already records the user's approval. From then on knowcat
+   registration row already records the user's approval. From then on knowledge-catalogue
    is the only writer.
 
 Do not:

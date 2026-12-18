@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Persist a mojrepos listing refresh into a knowledge hub.
 
-Shipped identically in knowcat/scripts and mojrepos/scripts. knowcat runs it as
-the writer; mojrepos runs its copy only for its standalone store when knowcat
+Shipped identically in knowledge-catalogue/scripts and mojrepos/scripts. knowledge-catalogue runs it as
+the writer; mojrepos runs its copy only for its standalone store when knowledge-catalogue
 is not installed. Change both copies together.
 
 Consumes only the mojrepos workdir evidence: listing.json, queue.json,
