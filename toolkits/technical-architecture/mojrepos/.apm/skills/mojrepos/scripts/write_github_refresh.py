@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Persist a repository-research listing refresh into a knowledge hub.
+"""Persist a mojrepos listing refresh into a knowledge hub.
 
 The only script that writes refresh results to the hub. Consumes only the
 workdir evidence: listing.json, queue.json, evidence.json and an
@@ -8,7 +8,7 @@ assistant-written summaries.json. Makes no network calls.
 Usage:
   python3 write_github_refresh.py --hub HUB --workdir DIR
         [--summaries DIR/summaries.json]
-        [--registration repository-research-org-visibility-listing]
+        [--registration mojrepos-org-visibility-listing]
         [--dry-run] [--knowledge-root DIR]
 
 summaries.json maps provider_id -> {"category": "prisons", "category_evidence": "...",
@@ -244,7 +244,7 @@ def record_text(entry, evidence, summary, retrieved):
         f"""# {repo["name"]}
 
 Record ID: github:{repo["full_name"].split("/")[0]}:{entry["provider_id"]}
-Registration ID: repository-research-org-visibility-listing (refresh-queue re-read)
+Registration ID: mojrepos-org-visibility-listing (refresh-queue re-read)
 Source URL: {repo["url"]}
 Source modified/version: {version}
 Retrieved at: {retrieved}
@@ -279,7 +279,7 @@ def parse_args():
     ap.add_argument("--hub", required=True)
     ap.add_argument("--workdir", required=True)
     ap.add_argument("--summaries")
-    ap.add_argument("--registration", default="repository-research-org-visibility-listing")
+    ap.add_argument("--registration", default="mojrepos-org-visibility-listing")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--knowledge-root", default="")
     return ap.parse_args()

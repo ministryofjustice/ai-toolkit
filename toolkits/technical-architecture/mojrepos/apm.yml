@@ -1,8 +1,8 @@
 ---
-name: hmpps-technical-architecture-repository-research
+name: technical-architecture-mojrepos
 version: 1.0.0
-description: Repository Research Toolkit
-author: HMPPS Technical Architecture
+description: Mojrepos Toolkit
+author: Technical Architecture
 targets:
   - copilot
   - claude

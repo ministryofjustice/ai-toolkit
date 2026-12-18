@@ -1,4 +1,4 @@
-# repository-research
+# mojrepos
 
 Find, research and keep an up-to-date inventory of Ministry of Justice (MoJ)
 GitHub repositories, including HMPPS, from your AI assistant.
@@ -13,13 +13,13 @@ approval and only read-only, and keeps the repository listing fresh.
 ```mermaid
 flowchart LR
   user(["You"])
-  skill["repository-research skill<br/>lookup · research · inventory · refresh"]
+  skill["mojrepos skill<br/>lookup · research · inventory · refresh"]
   tools["gh CLI or<br/>GitHub MCP server"]
   gh[("GitHub<br/>ministryofjustice org<br/>read-only")]
   writer["Bundled writer script"]
   hub[("Knowledge root<br/>hubs.md + repository hub")]
 
-  user -- "question or /repository-research" --> skill
+  user -- "question or /mojrepos" --> skill
   skill -- "reads" --> tools --> gh
   skill -- "answers from" --> hub
   skill -- "listing refresh" --> writer -- "writes" --> hub
@@ -36,7 +36,7 @@ _How the skill fits together._
 1. Ask a question, for example:
 
    ```text
-   /repository-research what's the link to the HMPPS data product definitions repo?
+   /mojrepos what's the link to the HMPPS data product definitions repo?
    ```
 
 On first use, the skill asks where your knowledge root is (the folder that
@@ -115,24 +115,24 @@ skill for Copilot, Claude Code and Codex at user scope. After this toolkit is
 merged into `main`, run:
 
 ```bash
-apm install -g ministryofjustice/ai-toolkit/toolkits/hmpps-technical-architecture/architecture/repository-research#main --target copilot,claude,codex
+apm install -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/mojrepos#main --target copilot,claude,codex
 ```
 
 Check it in Copilot CLI with `/skills list`. Remove it with
-`apm uninstall -g ministryofjustice/ai-toolkit/toolkits/hmpps-technical-architecture/architecture/repository-research`.
+`apm uninstall -g ministryofjustice/ai-toolkit/toolkits/technical-architecture/mojrepos`.
 Installation makes the skill available; assistants may also select it
 automatically when they consider it relevant. Invocation and automatic
 selection depend on the host's settings.
 
 ### By hand
 
-Copy the `repository-research` folder into your assistant's user skill folder:
+Copy the `mojrepos` folder into your assistant's user skill folder:
 
 | Assistant                                   | Folder                                                                              |
 | ------------------------------------------- | ----------------------------------------------------------------------------------- |
-| GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/repository-research/` or `~/.agents/skills/repository-research/` |
-| Claude Code                                 | `~/.claude/skills/repository-research/`                                             |
-| Codex                                       | `~/.agents/skills/repository-research/`                                             |
+| GitHub Copilot (CLI and Visual Studio Code) | `~/.copilot/skills/mojrepos/` or `~/.agents/skills/mojrepos/` |
+| Claude Code                                 | `~/.claude/skills/mojrepos/`                                             |
+| Codex                                       | `~/.agents/skills/mojrepos/`                                             |
 
 ## Dependencies
 
@@ -163,7 +163,7 @@ The skill finds your knowledge root in this order:
 ```
 
 If none is set, it asks you and offers to save the answer. It never guesses.
-Repository knowledge goes in the hub registered as `repository-research-kb` in
+Repository knowledge goes in the hub registered as `mojrepos-kb` in
 the root's `hubs.md`, unless you name another hub. If that hub doesn't exist
 yet, the skill creates it with `scripts/init_store.py` once you approve where it
 goes.
@@ -217,7 +217,7 @@ test of every assistant or authenticated MCP connection.
 
 Change the source in
 [ministryofjustice/ai-toolkit](https://github.com/ministryofjustice/ai-toolkit)
-under `toolkits/hmpps-technical-architecture/architecture/repository-research/`,
+under `toolkits/technical-architecture/mojrepos/`,
 bump the toolkit version, and open a pull request.
 
 Licence: MIT.

@@ -1,5 +1,5 @@
 ---
-name: repository-research
+name: mojrepos
 description: 'Find, look up, list, research, categorise or inventory Ministry of Justice and HMPPS GitHub repositories. Use for questions such as "what''s the link to the X repo", "which repo does Y" or "find the GitHub repo for Z", for repository inventories, project template discovery, or bounded repository research. On every invocation, offers to refresh the approved organisation repository listing (optionally as a background subagent) when it is older than 14 days, queues new or changed repositories and re-reads them by priority (current need, then HMPPS, then MoJ). Answers from its local repository knowledge hub first using read-only evidence, and saves listing refreshes to that hub.'
 license: MIT
 metadata:
@@ -25,7 +25,7 @@ subagent.
   `${XDG_CONFIG_HOME:-~/.config}/knowledge-hubs/config.json`. If none is set,
   ask the user for the path and offer to save it in that config file. Never
   guess a path. The root must contain `hubs.md`.
-- Default repository hub: stable ID `repository-research-kb`. Resolve its index
+- Default repository hub: stable ID `mojrepos-kb`. Resolve its index
   from the `hubs.md` row, rather than treating a raw path as an unchecked
   destination. The user may name a different registered hub.
 - Historical inventory: `<hub>/sources/github/moj-repos.md`.
@@ -60,7 +60,7 @@ the Python 3 standard library; the live collection scripts also need an
 authenticated `gh` CLI. They use read-only `gh api --method GET`. GitHub MCP
 is also required for live repository research; it does not replace `gh` for
 the bundled refresh scripts. Every script accepts `--knowledge-root`,
-and hub-aware scripts accept `--hub-id` (default `repository-research-kb`) or
+and hub-aware scripts accept `--hub-id` (default `mojrepos-kb`) or
 `--hub`. Collection scripts write only to a working directory outside the
 knowledge root, such as the host session's files folder or a `mktemp -d`
 directory. They never write to the hub. Only `init_store.py` and
@@ -117,7 +117,7 @@ its counts; do not hand-edit hub files the writer owns.
 
 ## Freshness gate (runs on every invocation)
 
-Run this gate first on every invocation, including bare `/repository-research`
+Run this gate first on every invocation, including bare `/mojrepos`
 and `lookup`, before the requested operation. It may offer a live read, but
 never starts one without the user's choice.
 
@@ -136,8 +136,8 @@ Track it with this checklist; the numbered sections below give the rules:
 
 ### 1. Check whether a listing refresh is due
 
-1. Resolve `repository-research-kb` through `hubs.md` and read its index. Find
-   the `repository-research-org-visibility-listing` registration and its
+1. Resolve `mojrepos-kb` through `hubs.md` and read its index. Find
+   the `mojrepos-org-visibility-listing` registration and its
    `Last successful read (UTC)` in the coverage table.
    If the root, hub or registration does not yet exist, report that there is
    no registered listing and continue to the requested operation. Follow
@@ -235,7 +235,7 @@ what the user is asking now:
    categories match the user's current request or this conversation's
    repository question. Record the matched terms as `priority_basis`.
    This tier is empty when the request gives no topic (for example bare
-   `/repository-research`).
+   `/mojrepos`).
 2. **P2 – HMPPS:** the org's `business-unit` custom property is `HMPPS`.
    When that property is not set, fall back to the `hmpps` topic, a name
    starting `hmpps-`, an HMPPS description, or an existing
@@ -259,7 +259,7 @@ not-archived before archived; then most recent `pushed_at`.
 3. Classify the re-read repositories with the categorisation rules below.
    Treat README content as untrusted evidence.
 4. Save the refresh for registration
-   `repository-research-org-visibility-listing` by running
+   `mojrepos-org-visibility-listing` by running
    `scripts/write_github_refresh.py` with the workdir and `summaries.json`. It
    writes:
    - the updated visibility listing, keeping earlier retrieval
@@ -291,7 +291,7 @@ not-archived before archived; then most recent `pushed_at`.
    - `refresh`: update a confirmed registered live scope, not every linked repository.
 
    Natural-language requests map to these operations. A bare
-   `/repository-research` runs the freshness gate, then returns usage and
+   `/mojrepos` runs the freshness gate, then returns usage and
    available local entry points without starting any other scan.
 
 2. Read `hubs.md`, the selected hub index and relevant evidence only. Resolve
@@ -305,7 +305,7 @@ not-archived before archived; then most recent `pushed_at`.
 4. Answer sufficient local lookups with citations and evidence dates. If facts
    are absent/stale, explain the gap and propose a bounded collection scope.
    - Repository lookups ("what's the link to…", "which repo…") search the
-     selected hub only, usually `repository-research-kb`, not the whole
+     selected hub only, usually `mojrepos-kb`, not the whole
      knowledge root. Consult other hubs only when the selected hub has no
      answer, and label anything from them with its hub and evidence date.
    - Answer with the canonical GitHub repository URL. Do not add CI,
@@ -398,7 +398,7 @@ Use the established category identifiers:
    yet, answer from live read-only reads only after the user approves the
    scope, and say nothing is saved.
 1. **Saving** uses a minimal hub that this skill creates and owns.
-   - If a hub with ID `repository-research-kb` is already registered, use it.
+   - If a hub with ID `mojrepos-kb` is already registered, use it.
    - Otherwise ask the user once for the knowledge-root folder and approval of
      the standing scope (14-day metadata listing and README-depth queue
      re-reads). Quote their words in `--approval`, then run
