@@ -326,9 +326,8 @@ def resolve_link(state: dict, data: dict) -> None:
     require(bool(link["referrers"]), "Linked page needs base-page provenance.")
     if data["disposition"] != "current":
         require(
-            data["disposition"] in (
-                "archived", "attachment", "external", "excluded-visual", "denied", "unresolved"
-            ),
+            data["disposition"]
+            in ("archived", "attachment", "external", "excluded-visual", "denied", "unresolved"),
             "Unknown link disposition.",
         )
         if data["disposition"] == "excluded-visual":
@@ -493,9 +492,8 @@ def counts(state: dict) -> dict:
     unresolved = [
         link
         for link in active_links
-        if link["disposition"] not in (
-            "resolved", "archived", "attachment", "external", "excluded-visual"
-        )
+        if link["disposition"]
+        not in ("resolved", "archived", "attachment", "external", "excluded-visual")
     ]
     result["unresolved_links"] = len(unresolved)
     result["discovery_complete"] = state["discovery_complete"]
