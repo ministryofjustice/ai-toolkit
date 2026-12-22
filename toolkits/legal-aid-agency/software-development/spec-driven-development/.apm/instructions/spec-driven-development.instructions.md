@@ -24,6 +24,10 @@ views, journeys, or prototypes, use the `/ux-review` skill to run a read-only
 Nielsen heuristic, multi-persona, GDS/Forge, and WCAG 2.2 AA review before
 turning approved findings into `/to-tickets` or `/to-spec` work.
 
+When drafting or updating a GitHub pull request description, use the
+`/pr-summary` skill to structure the body with Summary, Evidence, and Merge
+Danger sections grounded in verified diffs and command output.
+
 Do not consider a ticket complete until the project's applicable linting and
 testing tools have passed. Fix failures caused by or directly related to the
 ticket. Report unrelated pre-existing failures as blockers rather than marking
