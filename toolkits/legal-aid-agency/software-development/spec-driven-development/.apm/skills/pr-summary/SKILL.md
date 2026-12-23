@@ -1,11 +1,13 @@
 ---
 name: pr-summary
 description: "Draft and update a GitHub PR body with Summary, Evidence, and Merge Danger."
+license: "MIT. See LICENSE.txt for complete terms."
 metadata:
   credits:
     skill: pr
-    author: Matt Pocock (adapted from show-me by Dex Horthy, Humanlayer)
+    author: Matt Pocock (adapted from show-me by Dex Horthy, HumanLayer)
     url: "https://github.com/mattpocock/skills/blob/main/skills/engineering/pr/SKILL.md"
+    upstream_url: "https://github.com/humanlayer/skills/blob/main/plugins/show-me/skills/show-me/SKILL.md"
 ---
 
 # PR summary
